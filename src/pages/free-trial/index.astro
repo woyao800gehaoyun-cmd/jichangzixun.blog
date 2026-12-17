@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { ALL_AIRPORTS, getFreeTrialBrands, getEntryPackage } from '../../data/airports';
+
+const freeBrands = getFreeTrialBrands();
+const lowCostMonthly = ALL_AIRPORTS.map((b) => ({ brand: b, entry: getEntryPackage(b) })).sort(
+  (a, b) => {
+    const aGnt = a.brand.slug === 'guangnianti' ? 0 : 1;
+    const bGnt = b.brand.slug === 'guangnianti' ? 0 : 1;
+    if (aGnt !== bGnt) return aGnt - bGnt;
+    return a.entry.priceCny - b.entry.priceCny;
+  }
+);
+
+const title = `免费试用机场与低成本体验专题：严格区分真免费与低价月付｜${SITE.brandName}`;
+const description =
+  '机场资讯免费试用专题：坚持不把低价月付混充免费试用。真实标注免费试用核验状态，并提供15元–18元低成本月付验货方案与72小时验收清单。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/free-trial/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '免费试用专题', url: '/free-trial/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">FREE TRIAL AUDIT</span>
+        <span>真实免费试用核验：{freeBrands.length} 家 ｜ 低成本月付验货：{lowCostMonthly.length} 家</span>
+      </div>
+      <h1 class="lead-headline">免费试用机场与低成本体验专题</h1>
+      <p class="lead-subtitle">
+        明确区分五类门槛：真实免费试用、低价体验套餐、普通月付、年付折算与一次性不限时套餐。没有真实公开免费政策的品牌，绝不进入免费试用名单。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="answer-first">
+        <span class="answer-first__label">核验声明 // ZERO MISLABELING</span>
+        <p style="margin:0;">
+          截至 {SITE.updatedAt}，机场资讯自有品牌库中<strong>暂无提供无条件免费试用的品牌（{freeBrands.length} 家）</strong>。
+          市面上许多“永久免费机场”存在严重的流量劫持、广告注入或随时失联风险；更稳妥的做法是选择 <strong>¥15–¥18 入门月付档</strong>完成 72 小时晚高峰验收。
+        </p>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">低成本月付体验替代方案（按最低月付排序）</h2>
+      <div class="table-scroll">
+        <table class="tier-ledger">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>最低月付体验档</th>
+              <th>包含流量</th>
+              <th>真实免费试用状态</th>
+              <th>优惠码</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lowCostMonthly.map(({ brand, entry }) => (
+              <tr>
+                <td data-label="品牌"><strong>{brand.name}</strong></td>
+                <td data-label="最低月付"><span class="price-tag">{entry.priceLabel}</span></td>
+                <td data-label="包含流量">{entry.trafficLabel}</td>
+                <td data-label="免费试用状态" style="font-size:13px;color:#4A4A45;">{brand.free_trial_policy}</td>
+                <td data-label="优惠码" class="mono">{brand.promo_code || '无'}</td>
+                <td data-label="详情"><a href={`/brands/${brand.slug}/`} class="btn btn-outline" style="padding:5px 10px;font-size:12.5px;">品牌档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <a href="/articles/free-trial-airport-guide/" style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;">
+          <span class="badge badge-tomato">必读指南</span>
+          <h3 style="margin:8px 0 6px;">免费试用机场指南：如何区分真免费与低价体验</h3>
+          <p style="margin:0;font-size:13.5px;color:#4A4A45;">拆解限时流量试用、邀请返利试用与低价月付的本质区别。</p>
+        </a>
+        <a href="/articles/airport-trial-acceptance-checklist/" style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;">
+          <span class="badge badge-lemon">实战清单</span>
+          <h3 style="margin:8px 0 6px;">机场试用验收指南：72 小时测速与晚高峰核验</h3>
+          <p style="margin:0;font-size:13.5px;color:#4A4A45;">买完第一个月后怎么测？晚高峰丢包、单线程与 AI 连通全步骤。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

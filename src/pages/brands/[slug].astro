@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  ALL_AIRPORTS,
+  getMonthlyEquivalent,
+  getPricePerGb,
+  getBillingLabel,
+} from '../../data/airports';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return ALL_AIRPORTS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const others = ALL_AIRPORTS.filter((b) => b.slug !== brand.slug);
+
+const title = `${brand.name}评测与套餐价格档案（2026–2027核验版）｜${SITE.brandName}`;
+const description = `${brand.name}自有核验品牌档案：${brand.pricing}，流量范围${brand.traffic}。查看${brand.name}全部套餐每GB成本、优缺点、优惠码与适用人群。`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}品牌深度评测与套餐核验档案`,
+  description,
+  datePublished: brand.last_verified,
+  dateModified: brand.updated_at,
+  author: { '@type': 'Organization', name: SITE.brandName },
+  publisher: { '@type': 'Organization', name: SITE.brandName },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌评测库', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` },
+  ]}
+  schemas={[articleSchema]}
+  updatedAt={brand.updated_at}
+>
+  <article class="container" style="padding:28px 0 56px;">
+    <nav aria-label="面包屑导航" class="mono" style="font-size:12.5px;color:#6C6B64;margin-bottom:16px;">
+      <a href="/">首页</a> / <a href="/brands/">品牌评测库</a> / <span>{brand.name}</span>
+    </nav>
+
+    <header style="padding:24px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;margin-bottom:26px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img
+            src={brand.logo}
+            alt={`${brand.name}品牌图标`}
+            width="64"
+            height="64"
+            style="border-radius:8px;border:2px solid #20201E;"
+          />
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="badge badge-lemon">客观综合序 #{brand.objective_rank}</span>
+              <span class="badge badge-stone">推广展示序 #{brand.display_order}</span>
+              <span class="badge badge-forest">{brand.verification_status}</span>
+            </div>
+            <h1 style="margin:0;font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;">
+              {brand.name} — 品牌评测与套餐价格档案
+            </h1>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          {brand.promo_code && (
+            <span class="price-tag">专属优惠码：{brand.promo_code}</span>
+          )}
+          {brand.cta_enabled && (
+            <a
+              href={brand.register_url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="btn btn-tomato"
+            >
+              前往 {brand.name} 官方注册页 ↗
+            </a>
+          )}
+        </div>
+      </div>
+
+      <p style="margin:16px 0 0;font-size:15.5px;color:#2A2A27;">{brand.description}</p>
+    </header>
+
+    <div class="answer-first">
+      <span class="answer-first__label">核验速览 // OBJECTIVE RATIONALE</span>
+      <p style="margin:0;">
+        <strong>客观排序依据：</strong>{brand.objective_rationale}
+        <br />
+        <strong>试用政策核验：</strong>{brand.free_trial_policy}
+      </p>
+    </div>
+
+    <section style="margin-bottom:28px;">
+      <h2 style="font-size:1.45rem;font-weight:900;border-bottom:2px solid #20201E;padding-bottom:8px;">
+        全部套餐价格与每 GB 成本核算（打折前）
+      </h2>
+      <div class="table-scroll">
+        <table class="tier-ledger">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>标称价格</th>
+              <th>计费周期</th>
+              <th>月均折算</th>
+              <th>流量额度</th>
+              <th>每 GB 单价</th>
+              <th>倍率 / 设备数</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.packages.map((pkg) => {
+              const eq = getMonthlyEquivalent(pkg);
+              const pg = getPricePerGb(pkg);
+              return (
+                <tr>
+                  <td data-label="套餐名称">
+                    <strong>{pkg.name}</strong>
+                    {pkg.featured && <span class="badge badge-tomato" style="margin-left:6px;">主推</span>}
+                  </td>
+                  <td data-label="标称价格" class="mono"><strong>{pkg.priceLabel}</strong></td>
+                  <td data-label="计费周期"><span class="badge badge-stone">{getBillingLabel(pkg.billingType)}</span></td>
+                  <td data-label="月均折算" class="mono">{eq !== null ? `¥${eq.toFixed(2)}/月` : '一次性买断'}</td>
+                  <td data-label="流量额度">{pkg.trafficLabel}</td>
+                  <td data-label="每 GB 单价" class="mono" style="font-weight:800;color:#E64D3C;">
+                    {pg !== null ? `¥${pg.toFixed(3)}/GB` : '待核验'}
+                  </td>
+                  <td data-label="倍率 / 设备数" style="font-size:12.5px;">
+                    倍率：{pkg.multiplier ? `${pkg.multiplier}x` : '待核验'}<br />
+                    设备：{pkg.deviceLimit}
+                  </td>
+                  <td data-label="备注" style="font-size:12.5px;color:#4A4A45;">{pkg.notes || pkg.validity}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:28px;">
+      <div style="background:#FCFBF7;border:2px solid #20201E;padding:18px;border-radius:4px;">
+        <h2 style="margin:0 0 10px;font-size:18px;color:#536B58;">已核验核心优势</h2>
+        <ul style="margin:0;padding-left:18px;">
+          {brand.advantages.map((a) => <li style="margin-bottom:6px;">{a}</li>)}
+        </ul>
+      </div>
+      <div style="background:#FCFBF7;border:2px solid #20201E;padding:18px;border-radius:4px;">
+        <h2 style="margin:0 0 10px;font-size:18px;color:#E64D3C;">局限与待核验信息</h2>
+        <ul style="margin:0;padding-left:18px;">
+          {brand.limitations.map((l) => <li style="margin-bottom:6px;">{l}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:28px;">
+      <div style="background:#FCFBF7;border:1.5px solid #20201E;padding:18px;border-radius:4px;">
+        <h2 style="margin:0 0 10px;font-size:17px;">技术与服务档案</h2>
+        <dl style="margin:0;display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:13.5px;">
+          <dt class="mono" style="color:#6C6B64;">线路类型</dt><dd style="margin:0;">{brand.route_type}</dd>
+          <dt class="mono" style="color:#6C6B64;">协议支持</dt><dd style="margin:0;">{brand.protocols.join(' / ')}</dd>
+          <dt class="mono" style="color:#6C6B64;">出口 IP</dt><dd style="margin:0;">{brand.ip_type}</dd>
+          <dt class="mono" style="color:#6C6B64;">客户端兼容</dt><dd style="margin:0;">{brand.clients.join('、')}</dd>
+          <dt class="mono" style="color:#6C6B64;">退款政策</dt><dd style="margin:0;">{brand.refund_policy}</dd>
+          <dt class="mono" style="color:#6C6B64;">资料来源</dt><dd style="margin:0;">{brand.source}</dd>
+          <dt class="mono" style="color:#6C6B64;">最后核验</dt><dd style="margin:0;">{brand.last_verified}</dd>
+        </dl>
+      </div>
+
+      <div style="background:#FCFBF7;border:1.5px solid #20201E;padding:18px;border-radius:4px;">
+        <h2 style="margin:0 0 10px;font-size:17px;">适合人群与选购建议</h2>
+        <ul style="margin:0 0 14px;padding-left:18px;font-size:14px;">
+          {brand.target_audience.map((t) => <li style="margin-bottom:6px;">{t}</li>)}
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="/compare/" class="btn btn-lemon" style="padding:7px 14px;font-size:13px;">
+            与其他品牌横向对比
+          </a>
+          <a href="/articles/airport-trial-acceptance-checklist/" class="btn btn-outline" style="padding:7px 14px;font-size:13px;">
+            阅读 72 小时验收指南
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:12px;">横向查看其他自有核验品牌</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+        {others.map((o) => (
+          <a
+            href={`/brands/${o.slug}/`}
+            style="padding:14px;background:#FCFBF7;border:1.5px solid #20201E;border-radius:4px;display:block;"
+          >
+            <strong style="display:block;font-size:15.5px;margin-bottom:4px;">{o.name}</strong>
+            <span style="font-size:12.5px;color:#4A4A45;display:block;">{o.pricing}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

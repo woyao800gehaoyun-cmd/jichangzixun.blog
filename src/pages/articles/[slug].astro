@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const allArticles = await getCollection('articles');
+const related =
+  entry.data.relatedSlugs.length > 0
+    ? allArticles.filter((a) => entry.data.relatedSlugs.includes(a.slug))
+    : allArticles.filter((a) => a.slug !== entry.slug && a.data.category === entry.data.category).slice(0, 4);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': entry.data.schemaType,
+    headline: entry.data.h1,
+    name: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+    inLanguage: 'zh-CN',
+    author: { '@type': 'Organization', name: SITE.brandName },
+    publisher: { '@type': 'Organization', name: SITE.brandName },
+    mainEntityOfPage: `${SITE.domain}/articles/${entry.slug}/`,
+  },
+];
+
+if (entry.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={`/articles/${entry.slug}/`}
+  ogType="article"
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '深度指南', url: '/articles/' },
+    { name: entry.data.h1, url: `/articles/${entry.slug}/` },
+  ]}
+  schemas={schemas}
+>
+  <div class="container article-shell">
+    <article>
+      <nav aria-label="面包屑导航" class="mono" style="font-size:12.5px;color:#6C6B64;margin-bottom:14px;">
+        <a href="/">首页</a> / <a href="/articles/">深度指南</a> / <span>{entry.data.category}</span>
+      </nav>
+
+      <header style="margin-bottom:22px;padding-bottom:18px;border-bottom:2px solid #20201E;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-tomato">{entry.data.category}</span>
+          {entry.data.tags.slice(0, 4).map((t) => <span class="badge badge-stone">{t}</span>)}
+        </div>
+        <h1 style="margin:0 0 12px;font-size:clamp(1.75rem,3.6vw,2.55rem);line-height:1.18;font-weight:900;">
+          {entry.data.h1}
+        </h1>
+        <div class="mono" style="font-size:12.5px;color:#6C6B64;display:flex;flex-wrap:wrap;gap:14px;">
+          <span>发布：{entry.data.publishedAt}</span>
+          <span>最后更新：{entry.data.updatedAt}</span>
+          <span>预计阅读：约 {entry.data.readingMinutes} 分钟</span>
+        </div>
+      </header>
+
+      <div class="answer-first">
+        <span class="answer-first__label">ANSWER-FIRST // 核心结论先行</span>
+        <p style="margin:0;font-size:15px;">{entry.data.answerFirst}</p>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {entry.data.faqs.length > 0 && (
+        <section style="margin-top:36px;padding-top:24px;border-top:2px solid #20201E;">
+          <h2 style="font-size:1.45rem;font-weight:900;margin:0 0 14px;">常见问题解答（FAQ）</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            {entry.data.faqs.map((faq) => (
+              <details
+                style="background:#FCFBF7;border:1.5px solid #20201E;border-radius:4px;padding:12px 16px;"
+                open
+              >
+                <summary style="font-weight:800;cursor:pointer;font-size:15px;">{faq.q}</summary>
+                <p style="margin:8px 0 0;font-size:14px;color:#4A4A45;">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section style="margin-top:36px;padding-top:24px;border-top:1.5px dashed #20201E;">
+          <h2 style="font-size:1.3rem;font-weight:900;margin:0 0 12px;">延伸阅读与相关专题</h2>
+          <div class="grid-2">
+            {related.map((r) => (
+              <a
+                href={`/articles/${r.slug}/`}
+                style="padding:14px;background:#FCFBF7;border:1.5px solid #20201E;border-radius:4px;display:block;"
+              >
+                <span class="badge badge-lemon" style="margin-bottom:6px;">{r.data.category}</span>
+                <strong style="display:block;font-size:15px;margin-bottom:4px;">{r.data.h1}</strong>
+                <span style="font-size:12.5px;color:#4A4A45;display:block;">{r.data.answerFirst.slice(0, 68)}...</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+
+    <aside data-pagefind-ignore>
+      <div class="toc-box">
+        <h2>本文目录 // TABLE OF CONTENTS</h2>
+        <ul class="toc-list" id="article-toc">
+          {tocHeadings.map((h) => (
+            <li style={h.depth === 3 ? 'padding-left:12px;' : undefined}>
+              <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1.5px solid #D5D2C8;display:flex;flex-direction:column;gap:8px;">
+          <a href="/compare/" class="btn btn-tomato" style="padding:8px 10px;font-size:13px;">
+            打开套餐成本对比器
+          </a>
+          <a href="/rankings/" class="btn btn-lemon" style="padding:8px 10px;font-size:13px;">
+            查看价格梯队排行榜
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const links = Array.from(document.querySelectorAll('[data-toc-link]'));
+      if (links.length === 0) return;
+      const targets = links
+        .map((a) => document.getElementById(a.getAttribute('data-toc-link')))
+        .filter(Boolean);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('data-toc-link') === id));
+            }
+          });
+        },
+        { rootMargin: '-90px 0px -70% 0px', threshold: 0.1 }
+      );
+      targets.forEach((t) => io.observe(t));
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const aiArticles = articles.filter((a) => a.data.category === 'AI专题');
+
+const title = `AI机场与智能工具网络专题：ChatGPT、Claude、Gemini、Codex连接指南｜${SITE.brandName}`;
+const description =
+  '专注AI工具场景的机场网络专题，涵盖ChatGPT节点选择、Claude防风控、Gemini地区分流、Codex编程终端代理与403报错排查。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/ai/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'AI机场专题', url: '/ai/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">AI NETWORK SPECIAL</span>
+        <span>ChatGPT · Claude · Gemini · Codex AI 编程</span>
+      </div>
+      <h1 class="lead-headline">AI 机场与大模型网络专题</h1>
+      <p class="lead-subtitle">
+        AI 工具对出口地区纯净度、IP 稳定性与客户端分流规则远比普通网页苛刻。以下指南覆盖常见风控与终端配置。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="grid-2">
+        {aiArticles.map((art) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"
+          >
+            <div>
+              <span class="badge badge-tomato" style="margin-bottom:6px;">AI 专题</span>
+              <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">{art.data.h1}</h2>
+              <p style="margin:0;font-size:13.5px;color:#4A4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#E64D3C;font-weight:700;">阅读 AI 网络指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

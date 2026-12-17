@@ -1,0 +1,265 @@
+---
+import { getAllPackageMetrics, getBillingLabel } from '../data/airports';
+
+const allPkgs = getAllPackageMetrics().map((m) => ({
+  id: m.pkg.id,
+  brandSlug: m.brandSlug,
+  brandName: m.brandName,
+  pkgName: m.pkg.name,
+  priceCny: m.pkg.priceCny,
+  priceLabel: m.pkg.priceLabel,
+  billingType: m.pkg.billingType,
+  billingLabel: getBillingLabel(m.pkg.billingType),
+  trafficGb: m.pkg.trafficGb,
+  trafficLabel: m.pkg.trafficLabel,
+  monthlyEq: m.monthlyEquivalent,
+  pricePerGb: m.pricePerGb,
+  multiplier: m.pkg.multiplier,
+  deviceLimit: m.pkg.deviceLimit,
+  refundPolicy: m.refundPolicy,
+  routeType: m.routeType,
+  promoCode: m.promoCode || '',
+  registerUrl: m.registerUrl,
+}));
+
+const defaultSelected = ['gnt-basic', 'jly-yearly', 'kl-lingli', 'kxy-basic'];
+---
+
+<div class="comparator-widget" data-comparator>
+  <div class="grid-2" style="margin-bottom:18px;">
+    <!-- Dark Ink Interactive Traffic Estimator Console -->
+    <div style="background:#20201E;color:#F7F4EC;border-radius:16px;padding:22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="badge badge-lemon">流量估算器</span>
+        <span class="mono" style="font-size:11.5px;color:#A7A59D;">实时测算月消耗</span>
+      </div>
+      <h3 style="margin:0 0 14px;font-size:18px;font-weight:900;">每月流量需求精算</h3>
+
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="color:#DFDDD5;">网页浏览 / AI 对话（小时/天）</span>
+          <input type="number" min="0" max="16" value="3" data-est-web style="width:74px;padding:5px 8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.08);color:#FFF;font-family:var(--font-mono);" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="color:#DFDDD5;">1080P/4K 流媒体视频（小时/天）</span>
+          <input type="number" min="0" max="12" value="1" data-est-video style="width:74px;padding:5px 8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.08);color:#FFF;font-family:var(--font-mono);" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="color:#DFDDD5;">代码拉取 / 云盘同步（GB/月）</span>
+          <input type="number" min="0" max="1000" value="20" data-est-sync style="width:74px;padding:5px 8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:rgba(255,255,255,0.08);color:#FFF;font-family:var(--font-mono);" />
+        </label>
+        <label style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="color:#DFDDD5;">假设平均节点倍率</span>
+          <select data-est-mult style="padding:5px 8px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;background:#2F2F2C;color:#FFF;font-family:var(--font-mono);">
+            <option value="1">1.0x（标准）</option>
+            <option value="1.5">1.5x（中转/高峰）</option>
+            <option value="2">2.0x（专线高倍率）</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="margin-top:16px;padding:14px;background:rgba(233,220,120,0.12);border:1px solid rgba(233,220,120,0.3);border-radius:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:12.5px;color:#DFDDD5;">预计月消耗（含倍率）：</span>
+          <strong class="mono" data-est-result style="font-size:22px;color:#E9DC78;">104 GB / 月</strong>
+        </div>
+        <div data-est-advice style="font-size:12px;color:#DFDDD5;margin-top:6px;">
+          建议匹配 120G–150G 档位：可重点对比光年梯基础套餐（120G）、速界极速版（130G）或可信云基础版（150G）。
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Per-GB Calculator -->
+    <div class="surface-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span class="badge badge-tomato-soft">每 GB 成本计算器</span>
+          <span class="mono" style="font-size:11.5px;color:#76746C;">支持折扣系数</span>
+        </div>
+        <h3 style="margin:0 0 14px;font-size:18px;font-weight:900;">自定义折后价与单价核算</h3>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+          <label>
+            <span style="color:#4B4A45;">套餐标价（元）</span>
+            <input type="number" min="1" value="89" data-calc-price style="width:100%;margin-top:4px;padding:7px 10px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-family:var(--font-mono);" />
+          </label>
+          <label>
+            <span style="color:#4B4A45;">总流量（GB）</span>
+            <input type="number" min="1" value="600" data-calc-gb style="width:100%;margin-top:4px;padding:7px 10px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-family:var(--font-mono);" />
+          </label>
+          <label>
+            <span style="color:#4B4A45;">计费月数（1/3/12）</span>
+            <input type="number" min="1" max="36" value="12" data-calc-months style="width:100%;margin-top:4px;padding:7px 10px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-family:var(--font-mono);" />
+          </label>
+          <label>
+            <span style="color:#4B4A45;">折扣系数（0.8=8折）</span>
+            <input type="number" min="0.1" max="1" step="0.05" value="1" data-calc-discount style="width:100%;margin-top:4px;padding:7px 10px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-family:var(--font-mono);" />
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+        <div style="padding:11px;background:#F7F1C6;border-radius:10px;">
+          <div style="font-size:11px;font-weight:700;color:#4B4A45;">折后总价</div>
+          <strong class="mono" data-calc-total style="font-size:16px;">¥89.00</strong>
+        </div>
+        <div style="padding:11px;background:#EFECE5;border-radius:10px;">
+          <div style="font-size:11px;font-weight:700;color:#4B4A45;">折合月均</div>
+          <strong class="mono" data-calc-monthly style="font-size:16px;">¥7.42</strong>
+        </div>
+        <div style="padding:11px;background:#E5EEE7;border-radius:10px;">
+          <div style="font-size:11px;font-weight:700;color:#536B58;">每 GB 成本</div>
+          <strong class="mono" data-calc-pergb style="font-size:16px;color:#20201E;">¥0.148</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-select package comparator -->
+  <div class="surface-card" style="padding:22px;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+      <div>
+        <span class="badge badge-ink">多选横向对照</span>
+        <h3 style="margin:6px 0 0;font-size:18px;font-weight:900;">勾选多个品牌套餐进行实时对比</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="cmp-mult-sim" class="mono" style="font-size:12px;font-weight:700;color:#4B4A45;">模拟倍率：</label>
+        <select id="cmp-mult-sim" data-cmp-mult style="padding:6px 10px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-family:var(--font-mono);font-size:12.5px;">
+          <option value="1">1.0x（标称流量）</option>
+          <option value="1.5">1.5x（实际可用 67%）</option>
+          <option value="2">2.0x（实际可用 50%）</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;" data-cmp-picker>
+      {allPkgs.map((p) => (
+        <label
+          style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:#F7F4EC;border:1px solid rgba(32,32,30,0.12);border-radius:999px;font-size:12px;cursor:pointer;font-weight:600;"
+        >
+          <input
+            type="checkbox"
+            value={p.id}
+            checked={defaultSelected.includes(p.id)}
+            data-cmp-check
+          />
+          <span>{p.brandName} · {p.pkgName}（¥{p.priceCny}）</span>
+        </label>
+      ))}
+    </div>
+
+    <div class="table-scroll" style="border-radius:10px;border:1px solid rgba(32,32,30,0.08);overflow:hidden;">
+      <table class="tier-ledger">
+        <thead>
+          <tr>
+            <th>品牌 / 套餐</th>
+            <th>原始价格</th>
+            <th>计费周期</th>
+            <th>月均成本</th>
+            <th>标称流量</th>
+            <th>实际可用流量</th>
+            <th>每 GB 成本</th>
+            <th>设备数 / 线路</th>
+          </tr>
+        </thead>
+        <tbody data-cmp-tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ allPkgs }}>
+  (function () {
+    document.querySelectorAll('[data-comparator]').forEach((root) => {
+      const webEl = root.querySelector('[data-est-web]');
+      const vidEl = root.querySelector('[data-est-video]');
+      const syncEl = root.querySelector('[data-est-sync]');
+      const multEl = root.querySelector('[data-est-mult]');
+      const resEl = root.querySelector('[data-est-result]');
+      const advEl = root.querySelector('[data-est-advice]');
+
+      function calcTraffic() {
+        const web = Math.max(0, Number(webEl?.value || 0));
+        const vid = Math.max(0, Number(vidEl?.value || 0));
+        const sync = Math.max(0, Number(syncEl?.value || 0));
+        const mult = Math.max(1, Number(multEl?.value || 1));
+        const rawGb = web * 0.25 * 30 + vid * 2.0 * 30 + sync;
+        const effectiveGb = Math.round(rawGb * mult);
+        if (resEl) resEl.textContent = `${effectiveGb} GB / 月`;
+        if (advEl) {
+          if (effectiveGb <= 60) {
+            advEl.textContent = '轻度用量：适合光年梯 ¥89/年（50G/月）、极连云 ¥96/年（60G/月）或 ¥15 起步月付档。';
+          } else if (effectiveGb <= 150) {
+            advEl.textContent = '标准主力：推荐对比光年梯 ¥18/120G、速界 ¥25/130G 或可信云 ¥25/150G。';
+          } else if (effectiveGb <= 300) {
+            advEl.textContent = '中度主力：快狸灵狸档 ¥35/250G 与光年梯晋级版 ¥34/220G 性价比突出。';
+          } else {
+            advEl.textContent = '重度大流量：极连云 500G（¥60）/ 1T（¥122）标称单价最低，超 1T 可看可信云 1.2T 旗舰版。';
+          }
+        }
+      }
+      [webEl, vidEl, syncEl, multEl].forEach((el) => el && el.addEventListener('input', calcTraffic));
+      calcTraffic();
+
+      const pEl = root.querySelector('[data-calc-price]');
+      const gEl = root.querySelector('[data-calc-gb]');
+      const mEl = root.querySelector('[data-calc-months]');
+      const dEl = root.querySelector('[data-calc-discount]');
+      const totEl = root.querySelector('[data-calc-total]');
+      const monEl = root.querySelector('[data-calc-monthly]');
+      const pgEl = root.querySelector('[data-calc-pergb]');
+
+      function calcPerGb() {
+        const price = Math.max(0, Number(pEl?.value || 0));
+        const gb = Math.max(1, Number(gEl?.value || 1));
+        const months = Math.max(1, Number(mEl?.value || 1));
+        const disc = Math.min(1, Math.max(0.1, Number(dEl?.value || 1)));
+        const total = price * disc;
+        if (totEl) totEl.textContent = `¥${total.toFixed(2)}`;
+        if (monEl) monEl.textContent = `¥${(total / months).toFixed(2)}`;
+        if (pgEl) pgEl.textContent = `¥${(total / gb).toFixed(3)}`;
+      }
+      [pEl, gEl, mEl, dEl].forEach((el) => el && el.addEventListener('input', calcPerGb));
+      calcPerGb();
+
+      const checks = Array.from(root.querySelectorAll('[data-cmp-check]'));
+      const cmpMult = root.querySelector('[data-cmp-mult]');
+      const tbody = root.querySelector('[data-cmp-tbody]');
+
+      function renderTable() {
+        if (!tbody) return;
+        const mult = Number(cmpMult?.value || 1);
+        const selectedIds = new Set(checks.filter((c) => c.checked).map((c) => c.value));
+        const selected = allPkgs.filter((p) => selectedIds.has(p.id));
+        if (selected.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:18px;">请至少勾选 1 个套餐进行对比</td></tr>';
+          return;
+        }
+        tbody.innerHTML = selected
+          .map((p) => {
+            const totalNominal = p.trafficGb ? (p.billingType === 'yearly' ? p.trafficGb * 12 : p.trafficGb) : null;
+            const usable = totalNominal ? Math.round(totalNominal / mult) : null;
+            const effectivePerGb = usable ? (p.priceCny / usable).toFixed(3) : null;
+            return `<tr>
+              <td data-label="品牌 / 套餐">
+                <a href="/brands/${p.brandSlug}/" style="font-weight:900;text-decoration:underline;">${p.brandName}</a>
+                <div style="font-size:12px;color:#4B4A45;">${p.pkgName}${p.promoCode ? ` · 码 ${p.promoCode}` : ''}</div>
+              </td>
+              <td data-label="原始价格" class="mono"><strong>${p.priceLabel}</strong></td>
+              <td data-label="计费周期"><span class="badge badge-stone">${p.billingLabel}</span></td>
+              <td data-label="月均成本" class="mono">${p.monthlyEq !== null ? `¥${p.monthlyEq.toFixed(2)}/月` : '一次性买断'}</td>
+              <td data-label="标称流量">${p.trafficLabel}</td>
+              <td data-label="实际可用流量" class="mono" style="font-weight:700;color:#536B58;">${usable !== null ? `${usable} GB (${mult}x)` : '待核验'}</td>
+              <td data-label="每 GB 成本" class="mono" style="font-weight:800;color:#E64D3C;">${effectivePerGb !== null ? `¥${effectivePerGb}/GB` : '待核验'}</td>
+              <td data-label="设备 / 线路" style="font-size:12px;color:#4B4A45;">设备：${p.deviceLimit}<br/>线路：${p.routeType}</td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      checks.forEach((c) => c.addEventListener('change', renderTable));
+      if (cmpMult) cmpMult.addEventListener('change', renderTable);
+      renderTable();
+    });
+  })();
+</script>

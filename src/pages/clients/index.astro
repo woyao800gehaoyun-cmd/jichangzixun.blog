@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const clientArticles = articles.filter((a) => a.data.category === '客户端教程' || a.data.category === '协议百科');
+
+const title = `机场客户端下载与配置中心：Windows、Mac、iOS、Android、Linux全覆盖｜${SITE.brandName}`;
+const description =
+  '涵盖Clash Verge Rev、Clash Meta、Shadowrocket小火箭、Quantumult X、Stash、v2rayN、v2rayNG、sing-box与全平台配置教程。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/clients/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端中心', url: '/clients/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">CLIENT DIRECTORY</span>
+        <span>Windows · macOS · iOS · Android · Linux 全平台教程</span>
+      </div>
+      <h1 class="lead-headline">机场客户端与协议配置中心</h1>
+      <p class="lead-subtitle">
+        好机场离不开趁手的客户端。以下教程覆盖订阅导入、规则分流、TUN 接管与多协议兼容性排查。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="grid-2">
+        {clientArticles.map((art) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"
+          >
+            <div>
+              <span class="badge badge-tomato" style="margin-bottom:6px;">{art.data.category}</span>
+              <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">{art.data.h1}</h2>
+              <p style="margin:0;font-size:13.5px;color:#4A4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#20201E;font-weight:700;">查看配置步骤 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

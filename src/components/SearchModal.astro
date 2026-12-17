@@ -1,0 +1,233 @@
+---
+import { ALL_AIRPORTS } from '../data/airports';
+
+const brandQuickIndex = ALL_AIRPORTS.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  pricing: b.pricing,
+  promo: b.promo_code || '',
+  url: `/brands/${b.slug}/`,
+  desc: b.description,
+}));
+---
+
+<div
+  class="search-modal-backdrop"
+  id="search-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-modal-title"
+  data-pagefind-ignore
+>
+  <div class="search-modal">
+    <div class="search-modal__head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="badge badge-tomato">PAGEFIND 全站索引</span>
+        <strong id="search-modal-title" style="font-size:14px;">搜索机场品牌、套餐价格、客户端或排障文章</strong>
+      </div>
+      <button
+        type="button"
+        id="close-search-btn"
+        style="background:transparent;color:#F7F4EC;border:1px solid #666;padding:3px 9px;border-radius:3px;cursor:pointer;font-size:12px;"
+      >
+        ESC 关闭
+      </button>
+    </div>
+
+    <div class="search-modal__body">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input
+          type="search"
+          id="site-search-input"
+          placeholder="输入关键词：光年梯、10元以内、不限时、Clash Verge、ChatGPT、节点超时..."
+          autocomplete="off"
+          style="flex:1;height:44px;padding:0 14px;border:2px solid #20201E;border-radius:4px;font-size:15px;background:#FCFBF7;"
+        />
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:12px;">
+        <span class="mono" style="color:#6C6B64;">热门检索：</span>
+        {['光年梯', '极连云', '便宜机场', '免费试用', '不限时', 'Clash', '小火箭', 'ChatGPT', '节点超时'].map((kw) => (
+          <button
+            type="button"
+            class="search-chip"
+            data-kw={kw}
+            style="background:#E5E3DC;border:1px solid #20201E;padding:2px 8px;border-radius:3px;cursor:pointer;font-size:12px;font-weight:600;"
+          >
+            {kw}
+          </button>
+        ))}
+      </div>
+
+      <div id="search-status" class="mono" style="font-size:12px;color:#6C6B64;margin-bottom:10px;">
+        输入中文或英文关键词，实时检索全站文章、品牌档案与教程。
+      </div>
+      <div id="search-results" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ brandQuickIndex }}>
+  (function () {
+    const backdrop = document.getElementById('search-modal-backdrop');
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
+    const input = document.getElementById('site-search-input');
+    const statusEl = document.getElementById('search-status');
+    const resultsEl = document.getElementById('search-results');
+
+    let pagefindApi = null;
+    let pagefindAttempted = false;
+
+    async function ensurePagefind() {
+      if (pagefindAttempted) return pagefindApi;
+      pagefindAttempted = true;
+      try {
+        pagefindApi = await import('/pagefind/pagefind.js');
+        if (pagefindApi && typeof pagefindApi.init === 'function') {
+          await pagefindApi.init();
+        }
+      } catch {
+        pagefindApi = null;
+      }
+      return pagefindApi;
+    }
+
+    function openModal(initialQuery) {
+      if (!backdrop) return;
+      backdrop.classList.add('is-open');
+      ensurePagefind();
+      if (input) {
+        if (typeof initialQuery === 'string' && initialQuery.trim()) {
+          input.value = initialQuery.trim();
+          runSearch(input.value);
+        }
+        setTimeout(() => input.focus(), 30);
+      }
+    }
+
+    function closeModal() {
+      if (!backdrop) return;
+      backdrop.classList.remove('is-open');
+    }
+
+    window.openSiteSearch = openModal;
+
+    if (openBtn) openBtn.addEventListener('click', () => openModal(''));
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop && backdrop.classList.contains('is-open')) closeModal();
+        else openModal('');
+      } else if (e.key === 'Escape' && backdrop && backdrop.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    document.querySelectorAll('.search-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const kw = chip.getAttribute('data-kw') || '';
+        if (input) {
+          input.value = kw;
+          runSearch(kw);
+        }
+      });
+    });
+
+    let debounceTimer = null;
+    if (input) {
+      input.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runSearch(input.value), 140);
+      });
+    }
+
+    async function runSearch(rawQuery) {
+      const q = (rawQuery || '').trim();
+      if (!resultsEl || !statusEl) return;
+      if (!q) {
+        statusEl.textContent = '输入中文或英文关键词，实时检索全站文章、品牌档案与教程。';
+        resultsEl.innerHTML = '';
+        return;
+      }
+
+      statusEl.textContent = `正在检索 “${q}” ...`;
+      const items = [];
+
+      // 1. Instant brand match
+      const lower = q.toLowerCase();
+      brandQuickIndex.forEach((b) => {
+        if (
+          b.name.toLowerCase().includes(lower) ||
+          b.slug.includes(lower) ||
+          b.pricing.toLowerCase().includes(lower) ||
+          b.promo.toLowerCase().includes(lower)
+        ) {
+          items.push({
+            type: '品牌档案',
+            title: `${b.name} — ${b.pricing}`,
+            url: b.url,
+            excerpt: b.desc,
+          });
+        }
+      });
+
+      // 2. Pagefind full-text index
+      const pf = await ensurePagefind();
+      if (pf && typeof pf.search === 'function') {
+        try {
+          const search = await pf.search(q);
+          const sliced = search.results.slice(0, 12);
+          const loaded = await Promise.all(sliced.map((r) => r.data()));
+          loaded.forEach((d) => {
+            if (!items.some((x) => x.url === d.url)) {
+              items.push({
+                type: '全文匹配',
+                title: (d.meta && d.meta.title) || d.url,
+                url: d.url,
+                excerpt: d.excerpt || '',
+              });
+            }
+          });
+        } catch {}
+      }
+
+      if (items.length === 0) {
+        statusEl.textContent = `未找到与 “${q}” 直接匹配的内容`;
+        resultsEl.innerHTML = `
+          <div style="padding:18px;border:1.5px dashed #20201E;background:#FCFBF7;border-radius:4px;">
+            <strong style="display:block;margin-bottom:6px;">无匹配结果提示</strong>
+            <p style="margin:0 0 10px;font-size:13.5px;color:#4A4A45;">
+              建议缩短关键词（如 “月付”、“不限时”、“Clash”、“ChatGPT”），或直接前往价格梯队榜单与套餐比较工具查看。
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="/rankings/" class="btn btn-lemon" style="padding:6px 12px;font-size:13px;">查看价格梯队榜</a>
+              <a href="/compare/" class="btn btn-outline" style="padding:6px 12px;font-size:13px;">打开套餐对比工具</a>
+            </div>
+          </div>`;
+        return;
+      }
+
+      statusEl.textContent = `共找到 ${items.length} 条相关结果`;
+      resultsEl.innerHTML = items
+        .map(
+          (item) => `
+          <a href="${item.url}" style="display:block;padding:12px 14px;background:#FCFBF7;border:1.5px solid #20201E;border-radius:4px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span class="badge ${item.type === '品牌档案' ? 'badge-lemon' : 'badge-stone'}">${item.type}</span>
+              <strong style="font-size:15px;color:#20201E;">${item.title}</strong>
+            </div>
+            <div style="font-size:13px;color:#4A4A45;line-height:1.55;">${item.excerpt}</div>
+          </a>`
+        )
+        .join('');
+    }
+  })();
+</script>

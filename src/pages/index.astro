@@ -1,0 +1,473 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceTierBoard from '../components/PriceTierBoard.astro';
+import BrandCatalog from '../components/BrandCatalog.astro';
+import PackageComparator from '../components/PackageComparator.astro';
+import { SITE, QUICK_CATEGORIES } from '../data/site';
+import { ALL_AIRPORTS, getFreeTrialBrands } from '../data/airports';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  b.data.updatedAt.localeCompare(a.data.updatedAt)
+);
+const freeTrialBrands = getFreeTrialBrands();
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026–2027年机场资讯自有核验品牌目录',
+  numberOfItems: ALL_AIRPORTS.length,
+  itemListElement: ALL_AIRPORTS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+
+const clientTabs = [
+  {
+    os: 'Windows',
+    clients: [
+      { name: 'Clash Verge Rev', desc: '基于 Mihomo 内核，支持 TUN 模式与规则分流，桌面端主力首选。', href: '/articles/clash-verge-rev-tutorial/' },
+      { name: 'v2rayN', desc: '轻量老牌客户端，多核心自由切换，适合排查节点与单协议测试。', href: '/articles/v2rayn-airport-recommendation/' },
+      { name: 'Clash Meta', desc: '兼容 VLESS、Hysteria2 等新协议的规则内核指南。', href: '/articles/clash-meta-mihomo-tutorial/' },
+    ],
+  },
+  {
+    os: 'macOS',
+    clients: [
+      { name: 'Clash Verge Rev (Mac)', desc: '原生支持 Apple Silicon 与 Intel，系统代理与增强模式一键切换。', href: '/articles/clash-verge-rev-tutorial/' },
+      { name: 'Stash (macOS)', desc: '苹果生态原生界面，完整兼容 Clash 订阅与规则集。', href: '/articles/stash-ios-mac-tutorial/' },
+    ],
+  },
+  {
+    os: 'iOS',
+    clients: [
+      { name: 'Shadowrocket（小火箭）', desc: '美区 App Store 热门客户端，协议支持全面，新手最易上手。', href: '/articles/shadowrocket-tutorial/' },
+      { name: 'Quantumult X', desc: '进阶策略组、分流规则与脚本重写玩家首选。', href: '/articles/quantumult-x-tutorial/' },
+      { name: 'Stash (iOS)', desc: '与桌面端 Clash 规则无缝同步的 iOS 原生客户端。', href: '/articles/stash-ios-mac-tutorial/' },
+    ],
+  },
+  {
+    os: 'Android',
+    clients: [
+      { name: 'v2rayNG', desc: '开源轻量、低耗电，支持分应用代理与主流订阅解析。', href: '/articles/v2rayng-android-tutorial/' },
+      { name: 'Clash Meta for Android', desc: '完整支持 Clash 规则分流与新协议的安卓端方案。', href: '/articles/clash-meta-mihomo-tutorial/' },
+    ],
+  },
+  {
+    os: 'Linux',
+    clients: [
+      { name: 'Linux 客户端与命令行代理', desc: '涵盖 Clash Verge Rev AppImage、sing-box 与终端代理环境变量。', href: '/articles/linux-airport-client-guide/' },
+      { name: 'Codex / AI 编程终端网络', desc: '解决 CLI 工具不走系统代理与 TUN 路由接管问题。', href: '/articles/codex-ai-coding-network/' },
+    ],
+  },
+];
+
+const buyingSteps = [
+  { num: '01', title: '机场是什么', desc: '厘清代理订阅服务、客户端软件与本地宽带三者分工。', href: '/articles/airport-buying-guide/' },
+  { num: '02', title: '如何选择机场', desc: '按预算、月流量与使用场景建立 5 步筛选清单。', href: '/articles/airport-recommendation-2026-2027/' },
+  { num: '03', title: '判断套餐价格', desc: '拆解月付、年付折算与每 GB 真实单价，识破虚高标价。', href: '/articles/airport-package-price-comparison/' },
+  { num: '04', title: '判断底层线路', desc: '直连、BGP 中转、IPLC/IEPL 专线成本差异与辨别思路。', href: '/articles/relay-airport-guide/' },
+  { num: '05', title: '理解节点倍率', desc: '1x、1.5x 与 2x 倍率如何直接压缩实际可用流量。', href: '/articles/value-airport-guide/' },
+  { num: '06', title: '判断出口 IP 类型', desc: '原生 IP、机房 IP 与住宅家宽 IP 对流媒体和 AI 的影响。', href: '/articles/datacenter-vs-residential-ip/' },
+  { num: '07', title: '科学试用验收', desc: '72 小时晚高峰测速、丢包率与多协议连通验收流程。', href: '/articles/airport-trial-acceptance-checklist/' },
+  { num: '08', title: '避免盲目年付', desc: '先月付后长周期、主备分流与控制沉没成本的止损策略。', href: '/articles/yearly-airport-recommendation/' },
+];
+
+const featuredArticles = articles.filter((a) => a.data.featured).slice(0, 8);
+---
+
+<BaseLayout
+  title={SITE.homeTitle}
+  description={SITE.homeDescription}
+  canonicalPath="/"
+  schemas={[itemListSchema]}
+>
+  <!-- 1. Asymmetric Magazine Editorial Opener (Paper Main Track + Lemon Benchmark Card) -->
+  <section class="mag-opener">
+    <div class="container">
+      <div class="mag-opener__grid">
+        <div class="mag-opener__main">
+          <div>
+            <div class="mag-opener__eyebrow">
+              <span>消费决策指南 · 2026–2027 核验版</span>
+              <span style="color:#76746C;font-weight:500;">· {ALL_AIRPORTS.length} 家自有核验品牌 · {articles.length} 篇深度指南</span>
+            </div>
+            <h1 class="lead-headline">2026–2027年机场推荐</h1>
+            <p class="lead-subtitle">
+              {SITE.homeSubtitle} 涵盖 2026–2027年梯子推荐、价格梯队精算、免费试用核验与全平台客户端教程。
+            </p>
+          </div>
+
+          <div>
+            <form class="pill-search" id="home-search-form" role="search" aria-label="全站快速搜索">
+              <label for="home-search-input" class="sr-only">搜索机场品牌、价格梯队或客户端教程</label>
+              <input
+                type="search"
+                id="home-search-input"
+                placeholder="搜品牌（光年梯 / 极连云）、预算（10元以内 / 不限时）、ChatGPT / Clash..."
+              />
+              <button type="submit" class="btn btn-tomato" style="padding:8px 18px;">
+                搜索
+              </button>
+            </form>
+
+            <nav class="quick-pills" aria-label="快速选购分类">
+              {QUICK_CATEGORIES.map((c) => (
+                <a href={c.href} class="quick-pill">
+                  <span class="quick-pill__dot" aria-hidden="true"></span>
+                  <span>{c.label}</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        <!-- Right Lemon Yellow Quick Benchmark Card -->
+        <aside class="mag-opener__aside" aria-label="本期价格速查卡">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="badge badge-ink">本期价格基准</span>
+              <span class="mono" style="font-size:11.5px;opacity:0.75;">打折前标价</span>
+            </div>
+            <h2 style="margin:0 0 10px;font-size:19px;font-weight:900;line-height:1.25;">
+              30 秒看懂自有核验库底价
+            </h2>
+
+            <div class="bench-row">
+              <div>
+                <div style="font-size:12px;opacity:0.78;">最低月均折算</div>
+                <strong style="font-size:14px;">光年梯 限时年付小包</strong>
+              </div>
+              <span class="mono" style="font-size:20px;font-weight:900;color:#C93A2B;">¥7.42<small style="font-size:11px;">/月</small></span>
+            </div>
+
+            <div class="bench-row">
+              <div>
+                <div style="font-size:12px;opacity:0.78;">最低月付试错</div>
+                <strong style="font-size:14px;">可信云 · 快狸 · 速界</strong>
+              </div>
+              <span class="mono" style="font-size:20px;font-weight:900;">¥15<small style="font-size:11px;">/月起</small></span>
+            </div>
+
+            <div class="bench-row">
+              <div>
+                <div style="font-size:12px;opacity:0.78;">不限时备用 / 最高单月</div>
+                <strong style="font-size:14px;">光年梯 200G / 可信云 1.2T</strong>
+              </div>
+              <span class="mono" style="font-size:18px;font-weight:900;color:#536B58;">¥89 起</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="/compare/" class="btn btn-ink" style="flex:1;">打开套餐对比器</a>
+            <a href="/rankings/" class="btn btn-outline" style="background:rgba(255,255,255,0.75);">梯队榜</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Price-Tier Leaderboard -->
+  <section class="section-block reveal" id="price-tiers">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 · 价格梯队排行榜</span>
+          <h2 class="section-title">按真实月预算分区：10元以内到 40元以上</h2>
+          <p class="section-desc">
+            全部数据来自自有核验品牌档案，不自动套用外部参考站报价。支持按梯队切换与按每 GB 单价实时排序。
+          </p>
+        </div>
+        <a href="/rankings/" class="btn btn-outline">完整榜单页 →</a>
+      </div>
+
+      <PriceTierBoard />
+    </div>
+  </section>
+
+  <!-- 3. Duotone Tomato / Forest Free Trial Verification Banner -->
+  <section class="section-block reveal" id="free-trial-strip">
+    <div class="container">
+      <div class="grid-2">
+        <div style="background:#E64D3C;color:#FFFFFF;border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFF;">免费试用严格核验</span>
+              <span class="mono" style="font-size:12px;">当前核验：{freeTrialBrands.length} 家</span>
+            </div>
+            <h2 style="margin:0 0 8px;font-size:21px;font-weight:900;">绝不把低价月付混充「免费试用」</h2>
+            <p style="margin:0;font-size:14px;opacity:0.92;">
+              截至 {SITE.updatedAt}，自有品牌库暂无公开无条件免费试用品牌。未公示真实免费额度的品牌一律不进入免费名单，避免引流误导。
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="/free-trial/" class="btn btn-lemon">进入免费试用专题</a>
+            <a href="/articles/free-airport-risks/" class="btn" style="background:rgba(32,32,30,0.22);color:#FFF;">免费机场风险提示 →</a>
+          </div>
+        </div>
+
+        <div style="background:#536B58;color:#FFFFFF;border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <span class="badge" style="background:rgba(233,220,120,0.22);color:#E9DC78;">低成本验货方案</span>
+              <span class="mono" style="font-size:12px;">¥15–¥18 可控试错</span>
+            </div>
+            <h2 style="margin:0 0 8px;font-size:21px;font-weight:900;">用 15 元月付完成 72 小时晚高峰实测</h2>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;opacity:0.95;">
+              <li>首选推荐：光年梯（¥18/月 120G、¥89/年小包、¥89/200G 不限时）</li>
+              <li>¥18/月次选：极连云（100G、¥96/年 60G/月）</li>
+              <li>¥15/月试错：可信云（60G）、快狸（50G）、速界（50G）</li>
+            </ul>
+          </div>
+          <div>
+            <a href="/articles/airport-trial-acceptance-checklist/" class="btn btn-lemon">
+              查看 72 小时验收清单 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Dynamic Product-Catalog Brand Directory -->
+  <section class="section-block reveal" id="brand-directory">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 · 品牌评测目录</span>
+          <h2 class="section-title">自有核验品牌档案库（推广位与客观序分离）</h2>
+          <p class="section-desc">
+            支持按计费周期、起步月付与关键词实时筛选；点击「展开全部套餐」即可查阅该品牌全部已核验档位与优缺点。
+          </p>
+        </div>
+        <a href="/brands/" class="btn btn-outline">全部品牌目录 →</a>
+      </div>
+
+      <BrandCatalog />
+    </div>
+  </section>
+
+  <!-- 5. Interactive Package Comparator & Traffic Estimator -->
+  <section class="section-block reveal" id="package-comparator">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 · 套餐精算与横向对照</span>
+          <h2 class="section-title">流量估算器、每 GB 成本计算与多选对比表</h2>
+          <p class="section-desc">
+            先算出你的真实月消耗，再自由勾选多个品牌套餐，同步模拟不同倍率下的实际可用流量与真实每 GB 单价。
+          </p>
+        </div>
+        <a href="/compare/" class="btn btn-ink">全屏对比工具 →</a>
+      </div>
+
+      <PackageComparator />
+    </div>
+  </section>
+
+  <!-- 6. Buying Guide 8-Step Index -->
+  <section class="section-block reveal" id="buying-guide">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">04 · 新手选购路线</span>
+          <h2 class="section-title">避坑必看：8 步建立理性选购框架</h2>
+        </div>
+        <a href="/guides/" class="btn btn-outline">选购指南中心 →</a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
+        {buyingSteps.map((step) => (
+          <a
+            href={step.href}
+            class="surface-card"
+            style="padding:16px 18px;display:flex;gap:12px;align-items:flex-start;transition:transform 0.15s;"
+          >
+            <span class="mono" style="font-size:18px;font-weight:900;color:#E64D3C;line-height:1.15;">
+              {step.num}
+            </span>
+            <div>
+              <strong style="display:block;font-size:15px;margin-bottom:4px;">{step.title}</strong>
+              <span style="font-size:12.5px;color:#4B4A45;line-height:1.5;display:block;">{step.desc}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Client & Protocol Switcher -->
+  <section class="section-block reveal" id="clients-protocols">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">05 · 全平台客户端与协议</span>
+          <h2 class="section-title">按设备切换主流客户端与协议百科</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/clients/" class="btn btn-lemon">客户端中心</a>
+          <a href="/wiki/" class="btn btn-outline">协议知识百科</a>
+        </div>
+      </div>
+
+      <div data-client-switcher>
+        <div class="tier-tabs" style="margin-bottom:14px;" role="tablist" aria-label="操作系统客户端切换">
+          {clientTabs.map((t, idx) => (
+            <button
+              type="button"
+              class={`tier-tab ${idx === 0 ? 'is-active' : ''}`}
+              data-os-tab={t.os}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {t.os}
+            </button>
+          ))}
+        </div>
+
+        {clientTabs.map((t, idx) => (
+          <div
+            data-os-panel={t.os}
+            style={`display:${idx === 0 ? 'grid' : 'none'};grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;`}
+          >
+            {t.clients.map((c) => (
+              <a
+                href={c.href}
+                class="surface-card"
+                style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;"
+              >
+                <div>
+                  <span class="badge badge-stone" style="margin-bottom:8px;">{t.os}</span>
+                  <h3 style="margin:0 0 6px;font-size:16.5px;font-weight:900;">{c.name}</h3>
+                  <p style="margin:0;font-size:13px;color:#4B4A45;">{c.desc}</p>
+                </div>
+                <span class="mono" style="font-size:12px;font-weight:700;color:#E64D3C;">查看配置步骤 →</span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div style="margin-top:14px;padding:14px 18px;background:#20201E;color:#F7F4EC;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+          <span class="mono" style="color:#E9DC78;font-size:12px;font-weight:700;">主流协议：</span>
+          {['SS', 'SSR', 'V2Ray', 'VMess', 'VLESS', 'Trojan', 'Hysteria2', 'sing-box'].map((p) => (
+            <a
+              href="/articles/airport-protocols-encyclopedia/"
+              class="mono"
+              style="font-size:11.5px;padding:3px 9px;background:rgba(255,255,255,0.09);border-radius:999px;color:#F7F4EC;"
+            >
+              {p}
+            </a>
+          ))}
+        </div>
+        <a href="/articles/airport-protocols-encyclopedia/" style="color:#E9DC78;font-size:12.5px;font-weight:700;">
+          协议对比百科 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Risk Watchlist & Troubleshooting -->
+  <section class="section-block reveal" id="risk-watchlist">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">06 · 风险排查与故障急救</span>
+          <h2 class="section-title">常见问题排障与防跑路止损清单</h2>
+        </div>
+        <a href="/changelog/" class="btn btn-outline">核验更新日志 →</a>
+      </div>
+
+      <div class="hscroll-track">
+        {[
+          { tag: '故障排查', title: '机场节点超时怎么办', desc: '按本地系统时间、DNS污染、代理端口冲突与节点失效四步快速定位。', href: '/articles/airport-node-timeout-fix/' },
+          { tag: '订阅异常', title: '机场订阅更新失败排查', desc: '解决官网域名变更、客户端 UA 拦截与开启代理后环路拉取失败。', href: '/articles/airport-subscription-update-failed/' },
+          { tag: '本地冲突', title: '连接成功但无法上网', desc: '清理系统代理残留、重置 TUN 虚拟网卡与修复 DNS 泄露。', href: '/articles/airport-connected-no-internet/' },
+          { tag: '资金安全', title: '机场跑路风险识别清单', desc: '识别超低价多年付陷阱、建立“月付主力 + 不限时备用”防失联策略。', href: '/articles/airport-runaway-risk-identification/' },
+          { tag: 'AI 专题', title: 'ChatGPT / Claude / Gemini 报错修复', desc: '处理 403 地区限制、验证循环与终端工具不走代理的常见故障。', href: '/articles/ai-tools-connection-troubleshooting/' },
+        ].map((item) => (
+          <a href={item.href} class="hscroll-item">
+            <div>
+              <span class="badge badge-tomato-soft" style="margin-bottom:8px;">{item.tag}</span>
+              <h3 style="margin:0 0 8px;font-size:16.5px;font-weight:900;">{item.title}</h3>
+              <p style="margin:0;font-size:13px;color:#4B4A45;">{item.desc}</p>
+            </div>
+            <span class="mono" style="margin-top:14px;font-size:12px;font-weight:700;color:#E64D3C;">进入排查手册 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Magazine Editorial Archive -->
+  <section class="section-block reveal" id="editorial-articles">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">07 · 深度阅读室</span>
+          <h2 class="section-title">精选消费决策长文（共 {articles.length} 篇原创）</h2>
+        </div>
+        <a href="/articles/" class="btn btn-tomato">浏览全部 {articles.length} 篇 →</a>
+      </div>
+
+      <div class="surface-card" style="padding:8px 20px;">
+        {featuredArticles.map((art, i) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            style={`display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:center;padding:15px 4px;${i < featuredArticles.length - 1 ? 'border-bottom:1px solid #EFECE5;' : ''}`}
+          >
+            <span class="mono" style="font-size:16px;font-weight:900;color:#E64D3C;">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <span class="badge badge-lemon">{art.data.category}</span>
+                <strong style="font-size:15.5px;">{art.data.h1}</strong>
+              </div>
+              <p style="margin:0;font-size:13px;color:#4B4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#76746C;white-space:nowrap;">
+              {art.data.readingMinutes} 分钟 →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('home-search-form');
+      const input = document.getElementById('home-search-input');
+      if (form && input) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (typeof window.openSiteSearch === 'function') {
+            window.openSiteSearch(input.value);
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-client-switcher]').forEach((wrap) => {
+        const tabs = wrap.querySelectorAll('[data-os-tab]');
+        const panels = wrap.querySelectorAll('[data-os-panel]');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const os = tab.getAttribute('data-os-tab');
+            tabs.forEach((t) => {
+              t.classList.toggle('is-active', t === tab);
+              t.setAttribute('aria-selected', String(t === tab));
+            });
+            panels.forEach((p) => {
+              p.style.display = p.getAttribute('data-os-panel') === os ? 'grid' : 'none';
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

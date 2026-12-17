@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { ALL_AIRPORTS } from '../../data/airports';
+
+const title = `关于机场资讯：定位、品牌隔离原则与消费指南理念｜${SITE.brandName}`;
+const description =
+  '了解机场资讯（jichangzixun.blog）的消费决策杂志定位、自有核验品牌数据库机制、推广与客观排序分离标准。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于网站', url: '/about/' },
+  ]}
+>
+  <article class="container" style="padding:32px 0 56px;max-width:860px;">
+    <span class="issue-stamp" style="margin-bottom:12px;">ABOUT US</span>
+    <h1 class="lead-headline" style="font-size:2.2rem;">关于机场资讯（jichangzixun.blog）</h1>
+    <div class="prose">
+      <p>
+        <strong>机场资讯</strong>是一份面向中文读者的消费决策杂志式选购目录与价格比较平台。我们不做神秘的黑箱打分，也不复制任何外部站点的品牌名单或测评文案，而是将不同机场套餐的标价、折算月均成本、每 GB 单价、计费周期与核验状态摊开在桌面上，帮助用户像比较数码产品或云服务一样理性做决定。
+      </p>
+      <h2>我们的三项编辑底线</h2>
+      <ul>
+        <li><strong>品牌隔离与自有核验</strong>：当前自有核验库已收录 {ALL_AIRPORTS.length} 家品牌，并采用动态 JSON 档案架构随时扩容；所有缺失参数均诚实标注“待核验”，绝不虚构线路、倍率或并发设备数。</li>
+        <li><strong>推广顺序与客观评估分离</strong>：本站明确区分推广展示序与客观综合序，让读者同时看到商业披露与纯指标比较结果。</li>
+        <li><strong>不虚标免费试用</strong>：未提供真实公开免费试用的品牌，绝不混充进免费试用名单；低价月付就是低价月付。</li>
+      </ul>
+      <p>如需进一步了解核验细则，请参阅<a href="/methodology/">核验与评测方法</a>及<a href="/disclaimer/">免责声明与推广披露</a>。</p>
+    </div>
+  </article>
+</BaseLayout>

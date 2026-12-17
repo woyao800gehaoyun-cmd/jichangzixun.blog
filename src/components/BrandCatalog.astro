@@ -1,0 +1,277 @@
+---
+import { ALL_AIRPORTS, getEntryPackage, getLowestMonthlyEquivalent, getBillingLabel } from '../data/airports';
+---
+
+<div class="brand-catalog-widget" data-brand-catalog>
+  <div
+    class="surface-card"
+    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:16px 18px;margin-bottom:16px;"
+  >
+    <div>
+      <label for="cat-search" class="mono" style="display:block;font-size:11px;font-weight:700;color:#76746C;margin-bottom:5px;">关键词筛选</label>
+      <input
+        id="cat-search"
+        data-cat-search
+        type="search"
+        placeholder="品牌名 / 套餐 / 优惠码..."
+        style="width:100%;padding:8px 12px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-size:13px;"
+      />
+    </div>
+    <div>
+      <label for="cat-billing" class="mono" style="display:block;font-size:11px;font-weight:700;color:#76746C;margin-bottom:5px;">计费周期</label>
+      <select
+        id="cat-billing"
+        data-cat-billing
+        style="width:100%;padding:8px 12px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-size:13px;font-weight:600;"
+      >
+        <option value="all">全部周期</option>
+        <option value="monthly">支持月付</option>
+        <option value="yearly">支持年付小包</option>
+        <option value="one-time">支持不限时流量包</option>
+        <option value="trial">含公开免费试用</option>
+      </select>
+    </div>
+    <div>
+      <label for="cat-maxprice" class="mono" style="display:block;font-size:11px;font-weight:700;color:#76746C;margin-bottom:5px;">起步月付上限</label>
+      <select
+        id="cat-maxprice"
+        data-cat-maxprice
+        style="width:100%;padding:8px 12px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-size:13px;font-weight:600;"
+      >
+        <option value="999">不限价格</option>
+        <option value="15">≤ ¥15 / 月</option>
+        <option value="20">≤ ¥20 / 月</option>
+        <option value="30">≤ ¥30 / 月</option>
+      </select>
+    </div>
+    <div>
+      <label for="cat-sort" class="mono" style="display:block;font-size:11px;font-weight:700;color:#76746C;margin-bottom:5px;">排序视角</label>
+      <select
+        id="cat-sort"
+        data-cat-sort
+        style="width:100%;padding:8px 12px;border:1px solid rgba(32,32,30,0.16);border-radius:8px;background:#F7F4EC;font-size:13px;font-weight:600;"
+      >
+        <option value="promo">推广展示序（标注披露）</option>
+        <option value="objective">客观综合评估序</option>
+        <option value="price-asc">起步月付从低到高</option>
+        <option value="pkgs-desc">套餐形态从多到少</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mono" data-cat-count style="font-size:12px;color:#76746C;margin-bottom:12px;">
+    当前展示 {ALL_AIRPORTS.length} 家自有核验品牌（动态数据库，持续扩展，无数量上限）
+  </div>
+
+  <div class="catalog-list" data-cat-list>
+    {ALL_AIRPORTS.map((brand) => {
+      const entry = getEntryPackage(brand);
+      const lowestEq = getLowestMonthlyEquivalent(brand);
+      const searchBlob = `${brand.name} ${brand.slug} ${brand.pricing} ${brand.promo_code || ''} ${brand.description}`.toLowerCase();
+      return (
+        <article
+          class="catalog-row"
+          data-brand-row
+          data-search={searchBlob}
+          data-billing={brand.billing_type.join(',')}
+          data-has-trial={String(brand.has_free_trial)}
+          data-entry-price={entry.priceCny}
+          data-promo-order={brand.display_order}
+          data-objective-rank={brand.objective_rank}
+          data-pkg-count={brand.packages.length}
+        >
+          <div class="catalog-row__main">
+            <img
+              src={brand.logo}
+              alt={`${brand.name}品牌图标`}
+              width="52"
+              height="52"
+              loading="lazy"
+              style="border-radius:12px;"
+            />
+
+            <div>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;">
+                <a href={`/brands/${brand.slug}/`} style="font-size:18.5px;font-weight:900;">
+                  {brand.name}
+                </a>
+                <span class="badge badge-lemon">客观序 #{brand.objective_rank}</span>
+                <span class="badge badge-stone">推广位 #{brand.display_order}</span>
+                <span class="badge badge-forest">{brand.verification_status}</span>
+                {brand.promo_code && <span class="badge badge-tomato-soft">码：{brand.promo_code}</span>}
+              </div>
+              <p style="margin:0 0 8px;font-size:13.5px;color:#4B4A45;">{brand.description}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                {brand.billing_type.map((bt) => (
+                  <span class="mono" style="font-size:11px;padding:2px 8px;background:#EFECE5;border-radius:999px;">
+                    {getBillingLabel(bt)}
+                  </span>
+                ))}
+                <span class="mono" style="font-size:11px;padding:2px 8px;background:#EFECE5;border-radius:999px;">
+                  线路：{brand.route_type}
+                </span>
+                <span class="mono" style="font-size:11px;padding:2px 8px;background:#EFECE5;border-radius:999px;">
+                  IP：{brand.ip_type}
+                </span>
+              </div>
+            </div>
+
+            <div class="catalog-row__metrics" style="display:flex;flex-direction:column;gap:4px;">
+              <span class="mono" style="font-size:11px;color:#76746C;">起步月付 / 最低月均</span>
+              <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <span class="price-tag">¥{entry.priceCny}/月起</span>
+                <span class="mono" style="font-size:12px;font-weight:700;color:#536B58;">
+                  低至 ¥{lowestEq.amount.toFixed(2)}/月
+                </span>
+              </div>
+              <span style="font-size:12px;color:#4B4A45;">流量：{brand.traffic}</span>
+            </div>
+
+            <div class="catalog-row__actions" style="display:flex;flex-direction:column;gap:7px;min-width:130px;">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-ink" style="padding:7px 14px;font-size:12.5px;">
+                深度档案
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline"
+                data-expand-btn
+                aria-expanded="false"
+                style="padding:6px 12px;font-size:12px;"
+              >
+                展开全部套餐 ▾
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-row__drawer">
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <strong style="display:block;font-size:13px;margin-bottom:6px;color:#536B58;">已核验优势</strong>
+                <ul style="margin:0;padding-left:18px;font-size:13px;">
+                  {brand.advantages.map((a) => <li>{a}</li>)}
+                </ul>
+              </div>
+              <div>
+                <strong style="display:block;font-size:13px;margin-bottom:6px;color:#E64D3C;">局限与待核验项</strong>
+                <ul style="margin:0;padding-left:18px;font-size:13px;">
+                  {brand.limitations.map((l) => <li>{l}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            <div class="table-scroll" style="border-radius:10px;overflow:hidden;border:1px solid rgba(32,32,30,0.08);margin-bottom:12px;">
+              <table class="tier-ledger">
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>标价（打折前）</th>
+                    <th>周期</th>
+                    <th>流量额度</th>
+                    <th>备注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {brand.packages.map((p) => (
+                    <tr>
+                      <td data-label="套餐名称"><strong>{p.name}</strong></td>
+                      <td data-label="标价" class="mono">{p.priceLabel}</td>
+                      <td data-label="周期">{getBillingLabel(p.billingType)}</td>
+                      <td data-label="流量额度">{p.trafficLabel}</td>
+                      <td data-label="备注" style="font-size:12.5px;color:#4B4A45;">{p.notes || p.validity}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">
+              <span class="mono" style="color:#76746C;">
+                试用政策：{brand.free_trial_policy} ｜ 更新：{brand.last_verified}
+              </span>
+              {brand.cta_enabled && (
+                <a
+                  href={brand.register_url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="btn btn-tomato"
+                  style="padding:7px 16px;font-size:12.5px;"
+                >
+                  前往 {brand.name} 官网核对 ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div data-cat-empty class="surface-card" style="display:none;text-align:center;padding:28px;">
+    <strong>当前筛选条件下暂无匹配品牌</strong>
+    <p style="font-size:13.5px;color:#4B4A45;margin:6px 0 0;">
+      提示：本站严格执行“不虚标免费试用”原则，目前自有核验库暂未收录无条件免费试用品牌；可切换为“支持月付”查看 ¥15 起低门槛验货档位。
+    </p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-brand-catalog]').forEach((root) => {
+      const searchEl = root.querySelector('[data-cat-search]');
+      const billingEl = root.querySelector('[data-cat-billing]');
+      const maxPriceEl = root.querySelector('[data-cat-maxprice]');
+      const sortEl = root.querySelector('[data-cat-sort]');
+      const listEl = root.querySelector('[data-cat-list]');
+      const countEl = root.querySelector('[data-cat-count]');
+      const emptyEl = root.querySelector('[data-cat-empty]');
+
+      root.querySelectorAll('[data-expand-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('[data-brand-row]');
+          if (!row) return;
+          const expanded = row.classList.toggle('is-expanded');
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.textContent = expanded ? '收起套餐档案 ▴' : '展开全部套餐 ▾';
+        });
+      });
+
+      function applyFilter() {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        const bill = billingEl?.value || 'all';
+        const maxP = Number(maxPriceEl?.value || 999);
+        const sort = sortEl?.value || 'promo';
+
+        const rows = Array.from(root.querySelectorAll('[data-brand-row]'));
+        rows.sort((a, b) => {
+          if (sort === 'objective') return Number(a.dataset.objectiveRank) - Number(b.dataset.objectiveRank);
+          if (sort === 'price-asc') return Number(a.dataset.entryPrice) - Number(b.dataset.entryPrice);
+          if (sort === 'pkgs-desc') return Number(b.dataset.pkgCount) - Number(a.dataset.pkgCount);
+          return Number(a.dataset.promoOrder) - Number(b.dataset.promoOrder);
+        });
+
+        let visible = 0;
+        rows.forEach((row) => {
+          listEl.appendChild(row);
+          const matchQ = !q || (row.dataset.search || '').includes(q);
+          const billings = (row.dataset.billing || '').split(',');
+          const matchBill =
+            bill === 'all' ||
+            (bill === 'trial' ? row.dataset.hasTrial === 'true' : billings.includes(bill));
+          const matchPrice = Number(row.dataset.entryPrice) <= maxP;
+
+          const show = matchQ && matchBill && matchPrice;
+          row.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (countEl) countEl.textContent = `当前筛选命中 ${visible} / ${rows.length} 家自有核验品牌`;
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      [searchEl, billingEl, maxPriceEl, sortEl].forEach((el) => {
+        if (el) el.addEventListener('input', applyFilter);
+        if (el) el.addEventListener('change', applyFilter);
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,180 @@
+---
+import { getPackagesByTier, TIER_META, getBillingLabel } from '../data/airports';
+import type { PriceTier } from '../data/airports/schema';
+
+interface Props {
+  showAllInitially?: boolean;
+}
+
+const { showAllInitially = true } = Astro.props;
+const tiers: PriceTier[] = ['under10', '10to20', '20to40', 'over40'];
+const tierData = tiers.map((tier) => ({
+  tier,
+  meta: TIER_META[tier],
+  rows: getPackagesByTier(tier),
+}));
+---
+
+<div class="price-tier-board" data-tier-board>
+  <div class="tier-controls">
+    <div class="tier-tabs" role="tablist" aria-label="价格梯队筛选">
+      <button type="button" class="tier-tab is-active" data-tier-filter="all" role="tab" aria-selected="true">
+        全部梯队
+      </button>
+      {tiers.map((t) => (
+        <button type="button" class="tier-tab" data-tier-filter={t} role="tab" aria-selected="false">
+          {TIER_META[t].label}
+        </button>
+      ))}
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <label for="tier-sort-select" class="mono" style="font-size:12px;font-weight:700;">排序：</label>
+      <select
+        id="tier-sort-select"
+        data-tier-sort
+        style="padding:7px 10px;border:1.5px solid #20201E;background:#FCFBF7;border-radius:4px;font-size:13px;font-weight:700;"
+      >
+        <option value="recommended" selected>推荐优先（光年梯置顶）</option>
+        <option value="monthly-asc">月均折算从低到高</option>
+        <option value="pergb-asc">每 GB 单价从低到高</option>
+        <option value="traffic-desc">流量额度从大到小</option>
+      </select>
+    </div>
+  </div>
+
+  {tierData.map(({ tier, meta, rows }) => (
+    <section
+      class={`tier-panel tier-panel--${tier}`}
+      data-tier-section={tier}
+      style={!showAllInitially && tier !== '10to20' ? 'display:none;' : undefined}
+    >
+      <div class="tier-panel__bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:11px;font-weight:800;padding:2px 6px;border:1px solid currentColor;border-radius:3px;">
+            {meta.badge}
+          </span>
+          <h3 style="margin:0;font-size:18px;font-weight:900;">{meta.label}（{meta.range}）</h3>
+        </div>
+        <span style="font-size:13px;opacity:0.92;">{meta.subtitle}</span>
+      </div>
+
+      <table class="tier-ledger">
+        <thead>
+          <tr>
+            <th>品牌 / 套餐</th>
+            <th>标称价格（打折前）</th>
+            <th>月付折算</th>
+            <th>流量与周期</th>
+            <th>每 GB 成本</th>
+            <th>线路 / 倍率</th>
+            <th>核验状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody data-tier-tbody={tier}>
+          {rows.map((r) => (
+            <tr
+              data-brand={r.brandSlug}
+              data-monthly={r.monthlyEquivalent ?? r.pkg.priceCny}
+              data-pergb={r.pricePerGb ?? 999}
+              data-traffic={r.pkg.trafficGb ?? 0}
+            >
+              <td data-label="品牌 / 套餐">
+                <div style="display:flex;flex-direction:column;gap:3px;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <a href={`/brands/${r.brandSlug}/`} style="font-weight:900;font-size:15px;text-decoration:underline;text-underline-offset:3px;">
+                      {r.brandName}
+                    </a>
+                    <span class="badge badge-stone">{getBillingLabel(r.pkg.billingType)}</span>
+                    {r.pkg.featured && <span class="badge badge-tomato">焦点档</span>}
+                  </div>
+                  <span style="font-size:12.5px;color:#4A4A45;">{r.pkg.name}</span>
+                </div>
+              </td>
+              <td data-label="标称价格">
+                <span class="price-tag">{r.pkg.priceLabel}</span>
+                {r.promoCode && (
+                  <div class="mono" style="font-size:11px;color:#536B58;margin-top:4px;">
+                    优惠码：{r.promoCode}
+                  </div>
+                )}
+              </td>
+              <td data-label="月付折算" class="mono" style="font-weight:800;">
+                {r.monthlyEquivalent !== null ? `≈ ¥${r.monthlyEquivalent.toFixed(2)}/月` : '一次性买断'}
+              </td>
+              <td data-label="流量与周期">
+                <strong>{r.pkg.trafficLabel}</strong>
+                <div style="font-size:12px;color:#6C6B64;">{r.pkg.trafficPeriod}</div>
+              </td>
+              <td data-label="每 GB 成本" class="mono" style="font-weight:700;">
+                {r.pricePerGb !== null ? `¥${r.pricePerGb.toFixed(3)}/GB` : '待核验'}
+              </td>
+              <td data-label="线路 / 倍率" style="font-size:12.5px;color:#4A4A45;">
+                线路：{r.routeType}<br />
+                倍率：{r.pkg.multiplier ? `${r.pkg.multiplier}x` : '待核验'}
+              </td>
+              <td data-label="核验状态">
+                <span class="badge badge-forest">{r.verificationStatus}</span>
+              </td>
+              <td data-label="操作">
+                <a href={`/brands/${r.brandSlug}/`} class="btn btn-outline" style="padding:5px 10px;font-size:12.5px;">
+                  查看档案 →
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-tier-board]').forEach((board) => {
+      const tabs = board.querySelectorAll('[data-tier-filter]');
+      const sections = board.querySelectorAll('[data-tier-section]');
+      const sortSel = board.querySelector('[data-tier-sort]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const val = tab.getAttribute('data-tier-filter');
+          tabs.forEach((t) => {
+            t.classList.toggle('is-active', t === tab);
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          sections.forEach((sec) => {
+            const key = sec.getAttribute('data-tier-section');
+            sec.style.display = val === 'all' || val === key ? '' : 'none';
+          });
+        });
+      });
+
+      if (sortSel) {
+        sortSel.addEventListener('change', () => {
+          const mode = sortSel.value;
+          board.querySelectorAll('[data-tier-tbody]').forEach((tbody) => {
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            rows.sort((a, b) => {
+              if (mode === 'recommended') {
+                const aG = a.dataset.brand === 'guangnianti' ? 0 : 1;
+                const bG = b.dataset.brand === 'guangnianti' ? 0 : 1;
+                if (aG !== bG) return aG - bG;
+                return Number(a.dataset.monthly) - Number(b.dataset.monthly);
+              }
+              if (mode === 'monthly-asc') {
+                return Number(a.dataset.monthly) - Number(b.dataset.monthly);
+              }
+              if (mode === 'pergb-asc') {
+                return Number(a.dataset.pergb) - Number(b.dataset.pergb);
+              }
+              return Number(b.dataset.traffic) - Number(a.dataset.traffic);
+            });
+            rows.forEach((r) => tbody.appendChild(r));
+          });
+        });
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { ALL_AIRPORTS } from '../../data/airports';
+
+const title = `资料更新记录与版本日志｜${SITE.brandName}`;
+const description =
+  '机场资讯（jichangzixun.blog）品牌档案核验记录、套餐价格变更与全站专题上线更新日志。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/changelog/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '更新记录', url: '/changelog/' },
+  ]}
+>
+  <article class="container" style="padding:32px 0 56px;max-width:860px;">
+    <span class="issue-stamp" style="margin-bottom:12px;">CHANGELOG</span>
+    <h1 class="lead-headline" style="font-size:2.2rem;">资料更新记录</h1>
+    <div class="prose">
+      <h2>2026-12-17｜全站 2026–2027 消费决策版正式上线</h2>
+      <ul>
+        <li>完成首批 {ALL_AIRPORTS.length} 家自有核验品牌独立 JSON 数据库建档（光年梯、极连云、边缘节点、快狸、速界、可信云），支持动态扩展无上限。</li>
+        <li>上线价格梯队排行榜（10元以内 / 10–20元 / 20–40元 / 40元以上）、多选套餐对比器、流量估算器与每 GB 成本计算器。</li>
+        <li>完成免费试用严格核验：当前 0 家虚标免费，明确区分真实免费试用与 ¥15–¥18 低成本月付验货方案。</li>
+        <li>上线 53 篇覆盖核心推荐、低价、试用、线路、IP、AI 工具、全平台客户端与排障避坑的原创长文，并启用 Pagefind 中文全文检索。</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

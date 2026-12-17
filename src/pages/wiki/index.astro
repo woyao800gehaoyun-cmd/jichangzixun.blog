@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const wikiArticles = articles.filter((a) =>
+  ['线路与稳定', 'IP专题', '协议百科', '故障与避坑'].includes(a.data.category)
+);
+
+const title = `机场知识百科：线路架构、出口IP、协议对比与故障排查库｜${SITE.brandName}`;
+const description =
+  '系统整理中转、BGP、直连、IPLC/IEPL专线、原生IP、住宅家宽IP、SS/VLESS/Trojan/Hysteria2协议百科以及节点超时和订阅更新失败排查指南。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/wiki/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '知识百科', url: '/wiki/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">KNOWLEDGE WIKI</span>
+        <span>线路架构 · 出口 IP · 代理协议 · 排障避坑</span>
+      </div>
+      <h1 class="lead-headline">机场线路、IP、协议与排障知识百科</h1>
+      <p class="lead-subtitle">
+        用消费决策视角讲清底层技术名词，不再被“真假专线”“伪原生 IP”或“高倍率陷阱”营销话术绕晕。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="grid-2">
+        {wikiArticles.map((art) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"
+          >
+            <div>
+              <span class="badge badge-forest" style="margin-bottom:6px;">{art.data.category}</span>
+              <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">{art.data.h1}</h2>
+              <p style="margin:0;font-size:13.5px;color:#4A4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#E64D3C;font-weight:700;">查阅百科正文 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

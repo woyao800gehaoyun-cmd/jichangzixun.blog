@@ -1,0 +1,113 @@
+{
+  "slug": "kuaili",
+  "name": "快狸",
+  "logo": "/logos/kuaili.svg",
+  "description": "门槛友好的阶梯式纯月付品牌。¥15/月（50G）低成本起步，5 个月付档位从 50G 延伸至 1T，其中灵狸档 ¥35/月给到 250G（折算 ¥0.140/GB），在中度月付区间的性价比表现非常亮眼。",
+  "official_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "register_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "promo_code": "kl888",
+  "pricing": "月付 ¥15–¥180（50G–1T，打折前）",
+  "packages": [
+    {
+      "id": "kl-basic",
+      "name": "基础套餐",
+      "priceCny": 15,
+      "priceLabel": "¥15 / 月（打折前）",
+      "trafficGb": 50,
+      "trafficLabel": "50G / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天",
+      "notes": "¥15 低门槛月付体验档，适合先做本地网络验收"
+    },
+    {
+      "id": "kl-xiaoli",
+      "name": "小狸",
+      "priceCny": 22,
+      "priceLabel": "¥22 / 月（打折前）",
+      "trafficGb": 100,
+      "trafficLabel": "100G / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天"
+    },
+    {
+      "id": "kl-lingli",
+      "name": "灵狸",
+      "priceCny": 35,
+      "priceLabel": "¥35 / 月（打折前）",
+      "trafficGb": 250,
+      "trafficLabel": "250G / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天",
+      "featured": true,
+      "notes": "中度主力甜点档，打折前折算 ¥0.140/GB，可叠加优惠码 kl888"
+    },
+    {
+      "id": "kl-yeli",
+      "name": "夜狸",
+      "priceCny": 95,
+      "priceLabel": "¥95 / 月（打折前）",
+      "trafficGb": 500,
+      "trafficLabel": "500G / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天"
+    },
+    {
+      "id": "kl-tianli",
+      "name": "天狸",
+      "priceCny": 180,
+      "priceLabel": "¥180 / 月（打折前）",
+      "trafficGb": 1024,
+      "trafficLabel": "1T / 月",
+      "billingType": "monthly",
+      "trafficPeriod": "每月重置",
+      "multiplier": null,
+      "deviceLimit": "待核验",
+      "validity": "30 天"
+    }
+  ],
+  "traffic": "月付 50G–1T",
+  "traffic_period": "每月重置",
+  "billing_type": ["monthly"],
+  "route_type": "待核验",
+  "protocols": ["待核验（支持主流订阅格式）"],
+  "clients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG", "Stash", "sing-box"],
+  "ip_type": "待核验",
+  "refund_policy": "待核验（下单前请查阅官网服务条款）",
+  "has_free_trial": false,
+  "free_trial_policy": "暂无公开免费试用政策，最低体验成本为 ¥15/月（50G）基础月付档",
+  "advantages": [
+    "¥15/月起步价属于最低试错带，拿来做首次运营商兼容性测试几乎无负担",
+    "灵狸档 ¥35/250G 折算 ¥0.140/GB（打折前），200G–250G 区间性价比出色",
+    "5 档月付平滑覆盖 50G 到 1T，支持优惠码 kl888"
+  ],
+  "limitations": [
+    "暂未提供年付小包或不限时流量包",
+    "500G（¥95）与 1T（¥180）高档位单价明显高于极连云同容量档",
+    "线路类型、节点倍率与出口 IP 属性处于待核验状态"
+  ],
+  "target_audience": [
+    "预算敏感、想花 15 元先测一月的新手用户",
+    "每月稳定消耗 200G–250G 的中度主力月付用户"
+  ],
+  "source": "机场资讯自有正式品牌档案与公开套餐报价单（打折前）",
+  "verification_status": "部分核验",
+  "last_verified": "2026-12-17",
+  "updated_at": "2026-12-17",
+  "display_order": 4,
+  "objective_rank": 4,
+  "objective_rationale": "凭借 ¥15 低门槛起步与 ¥35/250G 中档高性价比领先于速界与可信云，但高档单价和计费形态不及前两名。",
+  "promotion_status": "active",
+  "cta_enabled": true
+}

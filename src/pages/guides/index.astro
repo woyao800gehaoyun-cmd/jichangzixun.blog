@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const guideCats = ['核心推荐', '低价与套餐', '免费试用', '故障与避坑'];
+const guideArticles = articles.filter((a) => guideCats.includes(a.data.category));
+
+const title = `机场选购指南中心：新手入门、价格核算、线路与避坑体系｜${SITE.brandName}`;
+const description =
+  '系统化的机场选购指南中心，涵盖机场是什么、套餐价格怎么算、月付还是年付、免费试用避坑、晚高峰验收与防跑路止损全流程。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '选购指南', url: '/guides/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">BUYING GUIDES</span>
+        <span>共收录 {guideArticles.length} 篇选购决策指南</span>
+      </div>
+      <h1 class="lead-headline">机场选购指南中心</h1>
+      <p class="lead-subtitle">
+        面向新手与理性消费者的消费决策手册：先厘清需求、再精算每 GB 成本、最后小额实测验收。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="grid-2">
+        {guideArticles.map((art) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            style="padding:18px;background:#FCFBF7;border:2px solid #20201E;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"
+          >
+            <div>
+              <span class="badge badge-lemon" style="margin-bottom:6px;">{art.data.category}</span>
+              <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;">{art.data.h1}</h2>
+              <p style="margin:0;font-size:13.5px;color:#4A4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#E64D3C;font-weight:700;">阅读全文（约 {art.data.readingMinutes} 分钟）→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

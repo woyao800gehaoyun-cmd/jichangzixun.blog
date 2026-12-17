@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="可信云品牌徽章">
+  <rect width="64" height="64" rx="8" fill="#F7F4EC" stroke="#20201E" stroke-width="3"/>
+  <path d="M18 38 C18 28 24 22 32 22 C40 22 46 28 46 38 Z" fill="#536B58"/>
+  <path d="M24 34 L30 40 L42 26" fill="none" stroke="#E9DC78" stroke-width="4" stroke-linecap="square"/>
+</svg>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const articles = (await getCollection('articles')).sort((a, b) =>
+  a.data.category.localeCompare(b.data.category)
+);
+const categories = [...new Set(articles.map((a) => a.data.category))];
+
+const title = `全部深度文章与专题索引（共${articles.length}篇原创指南）｜${SITE.brandName}`;
+const description =
+  '机场资讯全部原创深度文章目录，按核心推荐、低价套餐、免费试用、线路稳定、IP专题、AI专题、客户端教程与故障避坑分类索引。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/articles/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '全部文章', url: '/articles/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">EDITORIAL ARCHIVE</span>
+        <span>共收录 {articles.length} 篇独立搜索意图原创指南</span>
+      </div>
+      <h1 class="lead-headline">深度文章与专题总目录</h1>
+      <p class="lead-subtitle">按主题快速过滤，或使用 Ctrl + K 进行全站中文正文检索。</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container" data-article-archive>
+      <div class="tier-tabs" style="margin-bottom:20px;">
+        <button type="button" class="tier-tab is-active" data-arc-cat="all">全部（{articles.length}）</button>
+        {categories.map((c) => (
+          <button type="button" class="tier-tab" data-arc-cat={c}>
+            {c}（{articles.filter((a) => a.data.category === c).length}）
+          </button>
+        ))}
+      </div>
+
+      <div style="display:flex;flex-direction:column;border-top:2px solid #20201E;">
+        {articles.map((art, idx) => (
+          <a
+            href={`/articles/${art.slug}/`}
+            data-arc-item
+            data-cat={art.data.category}
+            style="display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:15px 10px;border-bottom:1px solid #CFCBC0;"
+          >
+            <span class="mono" style="font-size:16px;font-weight:900;color:#E64D3C;">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-lemon">{art.data.category}</span>
+                <strong style="font-size:16.5px;">{art.data.h1}</strong>
+              </div>
+              <p style="margin:0;font-size:13.5px;color:#4A4A45;">{art.data.answerFirst}</p>
+            </div>
+            <span class="mono" style="font-size:12px;color:#6C6B64;white-space:nowrap;">
+              {art.data.updatedAt} →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const root = document.querySelector('[data-article-archive]');
+      if (!root) return;
+      const btns = root.querySelectorAll('[data-arc-cat]');
+      const items = root.querySelectorAll('[data-arc-item]');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const cat = b.getAttribute('data-arc-cat');
+          btns.forEach((x) => x.classList.toggle('is-active', x === b));
+          items.forEach((it) => {
+            it.style.display = cat === 'all' || it.getAttribute('data-cat') === cat ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

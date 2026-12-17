@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`页面未找到（404）｜${SITE.brandName}`}
+  description="你访问的页面可能已移动或不存在，请使用搜索或返回机场资讯首页。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="container" style="padding:72px 20px;text-align:center;">
+    <span class="badge badge-tomato" style="font-size:14px;padding:4px 12px;">HTTP 404</span>
+    <h1 class="lead-headline" style="margin-top:14px;">页面未找到</h1>
+    <p style="max-width:520px;margin:0 auto 24px;color:#4A4A45;">
+      你访问的链接可能已更改或不存在。你可以按 <strong>Ctrl + K</strong> 全站搜索，或直接回到首页与价格梯队榜单。
+    </p>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <a href="/" class="btn btn-tomato">返回机场资讯首页</a>
+      <a href="/rankings/" class="btn btn-lemon">查看价格梯队榜</a>
+      <a href="/compare/" class="btn btn-outline">打开套餐对比工具</a>
+    </div>
+  </section>
+</BaseLayout>

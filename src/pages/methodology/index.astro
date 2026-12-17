@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = `核验与评测方法：价格核算、倍率折算与客观排序标准｜${SITE.brandName}`;
+const description =
+  '公开机场资讯的价格核验、每GB成本计算公式、倍率影响模型、晚高峰验收标准以及客观排序与推广位分离原则。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/methodology/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '评测方法', url: '/methodology/' },
+  ]}
+>
+  <article class="container" style="padding:32px 0 56px;max-width:860px;">
+    <span class="issue-stamp" style="margin-bottom:12px;">METHODOLOGY</span>
+    <h1 class="lead-headline" style="font-size:2.2rem;">核验与评测方法论</h1>
+    <div class="prose">
+      <h2>1. 价格与每 GB 成本核算公式</h2>
+      <p>本站全部标价均基于自有档案中的打折前公开标价计算，不以临时闪促价替代常规价：</p>
+      <ul>
+        <li><strong>月付折算</strong>：月付取原价；年付取年费 ÷ 12；不限时套餐标注“一次性买断”，不强行摊平。</li>
+        <li><strong>标称每 GB 单价</strong>：套餐标价 ÷ 周期内总标称流量（年付按月流量 × 12 计）。</li>
+        <li><strong>倍率折算可用流量</strong>：实际可用流量 = 标称流量 ÷ 节点平均倍率。</li>
+      </ul>
+      <h2>2. 客观综合排序维度</h2>
+      <p>客观排序重点考察四项可核验维度：计费形态完整度（月付/年付/不限时是否齐全）、起步试错门槛、主流区间每 GB 单位成本，以及公开条款透明度。任何未核验字段（如具体底层线路、设备上限、退款细则）一律标记为“待核验”，不计入加分。</p>
+      <h2>3. 信息更新与纠错机制</h2>
+      <p>机场套餐与域名变动频繁，如你发现官网价格、优惠码或条款与本站档案存在出入，请以官网结算页实时公示为准，我们将在例行复核周期内同步修订并记录至<a href="/changelog/">更新记录</a>。</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCatalog from '../../components/BrandCatalog.astro';
+import { SITE } from '../../data/site';
+import { ALL_AIRPORTS } from '../../data/airports';
+
+const title = `机场品牌评测库与品牌大全：动态核验档案筛选目录｜${SITE.brandName}`;
+const description =
+  '机场资讯自有核验品牌评测库，支持按价格上限、月付/年付/不限时计费周期、推广序与客观序动态筛选，无固定数量上限，持续扩展更新。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌评测库', url: '/brands/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">BRAND DIRECTORY</span>
+        <span>已收录自有核验品牌：{ALL_AIRPORTS.length} 家（动态架构，持续扩容）</span>
+      </div>
+      <h1 class="lead-headline">机场品牌评测库与品牌大全</h1>
+      <p class="lead-subtitle">
+        每家品牌均采用独立数据档案管理，清晰披露已核验套餐、未核验技术字段与优惠码信息，参考站品牌一律隔离不入库。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <BrandCatalog />
+    </div>
+  </section>
+</BaseLayout>

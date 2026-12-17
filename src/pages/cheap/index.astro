@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceTierBoard from '../../components/PriceTierBoard.astro';
+import { SITE } from '../../data/site';
+
+const title = `便宜机场推荐与低价梯队专题：10元以内到40元档真实报价｜${SITE.brandName}`;
+const description =
+  '2026–2027便宜机场推荐与低价梯队专题，涵盖10元以内年付折算小包、10–20元月付主力带、20–40元中度套餐与低价避坑指南。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/cheap/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '便宜机场专题', url: '/cheap/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">BUDGET &amp; VALUE</span>
+        <span>全部价格来自自有核验数据库（打折前）</span>
+      </div>
+      <h1 class="lead-headline">便宜机场推荐与低价梯队专题</h1>
+      <p class="lead-subtitle">
+        低价不等于盲目贪便宜。通过折算月均成本与每 GB 单价，避开超售严重且无售后保障的 1 元/5 元引流陷阱。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <a href="/articles/under-10-yuan-airports/" class="btn btn-lemon">10元以内专题</a>
+        <a href="/articles/10-to-20-yuan-airports/" class="btn btn-outline">10–20元月付专题</a>
+        <a href="/articles/20-to-40-yuan-airports/" class="btn btn-outline">20–40元主力专题</a>
+        <a href="/articles/how-to-choose-low-cost-airport/" class="btn btn-outline">低价避坑方法</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <PriceTierBoard />
+    </div>
+  </section>
+</BaseLayout>

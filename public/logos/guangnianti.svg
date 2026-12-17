@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="光年梯品牌徽章">
+  <rect width="64" height="64" rx="8" fill="#20201E"/>
+  <rect x="6" y="6" width="52" height="52" rx="4" fill="none" stroke="#E9DC78" stroke-width="2"/>
+  <path d="M18 44 L32 16 L46 44" fill="none" stroke="#E64D3C" stroke-width="4.5" stroke-linecap="square"/>
+  <line x1="23" y1="36" x2="41" y2="36" stroke="#F7F4EC" stroke-width="3"/>
+</svg>

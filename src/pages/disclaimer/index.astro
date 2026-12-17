@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = `免责声明与推广披露｜${SITE.brandName}`;
+const description =
+  '机场资讯（jichangzixun.blog）免责声明、推广链接披露、价格变动提示与合法合规使用说明。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '免责声明', url: '/disclaimer/' },
+  ]}
+>
+  <article class="container" style="padding:32px 0 56px;max-width:860px;">
+    <span class="issue-stamp" style="margin-bottom:12px;">DISCLAIMER</span>
+    <h1 class="lead-headline" style="font-size:2.2rem;">免责声明与推广披露</h1>
+    <div class="prose">
+      <h2>1. 商业推广与返佣披露</h2>
+      <p>本站部分品牌官方跳转链接包含推广参数（Affiliate Code）。通过此类链接完成注册与订购时，本站可能获得来自服务商的推广佣金，这不会增加你的任何支付费用，反而常可叠加专属优惠码降低实付成本。本站坚持推广展示顺序与客观指标排序严格分离。</p>
+      <h2>2. 信息时效与风险提示</h2>
+      <p>网络代理服务受上游带宽、国际出口与运营策略影响，价格、流量额度、节点可用性与域名均可能随时调整。本站已尽力在最近核验日期（{SITE.updatedAt}）对自有档案进行校对，但不对第三方服务商的持续运营、退款兑现或连接速率作任何形式的担保。</p>
+      <h2>3. 理性消费与合规原则</h2>
+      <p>强烈建议所有用户遵循“先最低月付实测、绝不盲目购买超长多年付、重要业务配置主备双通道”的消费原则，并严格遵守所在地适用的法律法规。</p>
+    </div>
+  </article>
+</BaseLayout>

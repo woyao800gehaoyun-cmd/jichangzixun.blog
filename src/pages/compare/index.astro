@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PackageComparator from '../../components/PackageComparator.astro';
+import { SITE } from '../../data/site';
+
+const title = `机场套餐对比与每GB成本计算器：多品牌横向参数对照｜${SITE.brandName}`;
+const description =
+  '在线对比多个机场品牌套餐的原始价格、月均成本、倍率折算后的实际可用流量与每GB单价，内置每月流量估算器与折后价计算工具。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/compare/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐比较工具', url: '/compare/' },
+  ]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">INTERACTIVE COMPARATOR</span>
+        <span>支持多选对比 · 倍率折算 · 流量估算 · 每 GB 精算</span>
+      </div>
+      <h1 class="lead-headline">机场品牌与套餐横向对比工具</h1>
+      <p class="lead-subtitle">
+        勾选任意自有核验品牌套餐，同步模拟 1.0x / 1.5x / 2.0x 倍率对实际可用流量与真实每 GB 成本的影响。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <PackageComparator />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceTierBoard from '../../components/PriceTierBoard.astro';
+import { SITE } from '../../data/site';
+import { ALL_AIRPORTS } from '../../data/airports';
+
+const title = `2026–2027机场排行榜：按价格梯队与客观指标分类排行｜${SITE.brandName}`;
+const description =
+  '按10元以内、10–20元、20–40元与40元以上四个价格梯队整理的2026–2027机场排行榜，推广位与客观排序严格分离，所有数据源自自有核验档案。';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026–2027机场价格梯队与综合排行榜',
+  numberOfItems: ALL_AIRPORTS.length,
+  itemListElement: ALL_AIRPORTS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/rankings/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '推荐榜单', url: '/rankings/' },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="editorial-lead">
+    <div class="container">
+      <div class="editorial-lead__meta">
+        <span class="issue-stamp">PRICE TIER RANKINGS</span>
+        <span>核验日期：{SITE.updatedAt} ｜ 推广顺序与客观指标分开标注</span>
+      </div>
+      <h1 class="lead-headline">2026–2027机场价格梯队与综合排行榜</h1>
+      <p class="lead-subtitle">
+        拒绝“一刀切”主观打分。先按你的真实月预算区间选梯队，再用每 GB 单价、计费周期与核验状态交叉对比。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <PriceTierBoard />
+    </div>
+  </section>
+</BaseLayout>
