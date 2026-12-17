@@ -1,0 +1,37 @@
+name: IndexNow Submit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/**'
+      - 'src/data/airports/**'
+      - 'src/pages/**'
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build to collect live URL list
+        run: npm run build
+
+      - name: Wait for Cloudflare Pages deployment propagation
+        run: sleep 45
+
+      - name: Submit all URLs to IndexNow (Bing / Yandex / Seznam / Naver)
+        env:
+          INDEXNOW_KEY: jczx2026b8f4a9e1c3d7056a2e8f94b1
+        run: npm run indexnow
