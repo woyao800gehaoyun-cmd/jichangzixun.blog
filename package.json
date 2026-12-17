@@ -10,7 +10,8 @@
     "build": "astro build && npx pagefind --site dist --output-subdir pagefind && node scripts/postbuild-seo.mjs",
     "preview": "astro preview",
     "audit": "node scripts/audit-site.mjs",
-    "indexnow": "node scripts/submit-indexnow.mjs"
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "push": "node scripts/git-autopush.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
