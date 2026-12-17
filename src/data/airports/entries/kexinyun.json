@@ -2,7 +2,7 @@
   "slug": "kexinyun",
   "name": "可信云",
   "logo": "/logos/kexinyun.svg",
-  "description": "面向中重度纯月付用户的规整容量品牌。¥15/月起步给到 60G，¥25 档直接提供 150G，旗舰版更给出 1.2T/月（自有品牌库单月容量最高上限），适合追求高额单月流量池的影音与多设备用户。",
+  "description": "本期综合排名第 6：主打大流量纯月付，¥15/月起步给到 60G，¥25 档给到 150G，最高旗舰版 ¥200/月提供 1.2T（六家单月容量天花板）。排第 6 并不是说它不能用，而是产品线全部押在纯月付上、缺少年付小包和不限时包，高档每 GB 单价也不如极连云划算，更适合单月刚需 150G–1.2T 的重度纯月付玩家。",
   "official_url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
   "register_url": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
   "promo_code": "kxy80",
@@ -108,7 +108,7 @@
   "updated_at": "2026-12-17",
   "display_order": 6,
   "objective_rank": 6,
-  "objective_rationale": "全线押注纯月付且高档单价略逊极连云，因此综合位列第 6；但在 ¥15/60G、¥25/150G 与 1.2T 超大容量细分档具备鲜明价值。",
+  "objective_rationale": "排第 6 的原因：全线仅提供纯月付，缺少年付/不限时留底选项，且 600G/1.2T 档单价高于极连云；但如果你就认准单月 150G 或 1.2T 超大容量，它依然有独立备选价值。",
   "promotion_status": "active",
   "cta_enabled": true
 }

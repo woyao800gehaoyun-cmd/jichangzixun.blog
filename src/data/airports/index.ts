@@ -81,12 +81,13 @@ export function getAllPackageMetrics(): PackageMetrics[] {
 }
 
 export function getPackagesByTier(tier: PriceTier): PackageMetrics[] {
+  const rankMap = new Map(ALL_AIRPORTS.map((a) => [a.slug, a.display_order]));
   return getAllPackageMetrics()
     .filter((m) => m.tier === tier)
     .sort((a, b) => {
-      const aGnt = a.brandSlug === 'guangnianti' ? 0 : 1;
-      const bGnt = b.brandSlug === 'guangnianti' ? 0 : 1;
-      if (aGnt !== bGnt) return aGnt - bGnt;
+      const aRank = rankMap.get(a.brandSlug) ?? 99;
+      const bRank = rankMap.get(b.brandSlug) ?? 99;
+      if (aRank !== bRank) return aRank - bRank;
       const aVal = a.monthlyEquivalent ?? a.pkg.priceCny;
       const bVal = b.monthlyEquivalent ?? b.pkg.priceCny;
       return aVal - bVal;

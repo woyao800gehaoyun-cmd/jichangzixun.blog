@@ -2,7 +2,7 @@
   "slug": "bianyuanjiedian",
   "name": "边缘节点",
   "logo": "/logos/bianyuanjiedian.svg",
-  "description": "走精简克制路线的纯月付品牌。不设冗长复杂的多档梯度，核心档位为 ¥25/月 100G（打折前），结构直白清晰，适合偏好固定月付预算、不想在极低价档位中反复试错的务实用户。",
+  "description": "本期综合排名第 5：走精简单一的纯月付路线，直接给出 ¥25/月 100G（打折前）的基础套餐，不搞花哨的多档拆包。虽然规则直白省心，但 ¥25 的起步门槛明显高于快狸、速界（¥15）和光年梯、极连云（¥18），公开档位选择也较少，因此排在快狸与速界之后，位列第 5。",
   "official_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
   "register_url": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
   "promo_code": "xk808",
@@ -52,9 +52,9 @@
   "verification_status": "部分核验",
   "last_verified": "2026-12-17",
   "updated_at": "2026-12-17",
-  "display_order": 3,
-  "objective_rank": 3,
-  "objective_rationale": "纯月付阵营中定价最克制清晰，避开低价内卷；因暂缺年付及不限时形态，综合排在第 3。",
+  "display_order": 5,
+  "objective_rank": 5,
+  "objective_rationale": "排第 5 的原因：定价克制清晰、适合讨厌复杂套餐对比的固定月付用户；但起步价 ¥25/月偏高且已核验公开档位单一，灵活度弱于前四名，故排第 5。",
   "promotion_status": "active",
   "cta_enabled": true
 }

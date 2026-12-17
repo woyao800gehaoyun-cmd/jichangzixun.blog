@@ -1,6 +1,8 @@
 ---
-import { getPackagesByTier, TIER_META, getBillingLabel } from '../data/airports';
+import { ALL_AIRPORTS, getPackagesByTier, TIER_META, getBillingLabel } from '../data/airports';
 import type { PriceTier } from '../data/airports/schema';
+
+const rankBySlug = Object.fromEntries(ALL_AIRPORTS.map((a) => [a.slug, a.display_order]));
 
 interface Props {
   showAllInitially?: boolean;
@@ -76,6 +78,7 @@ const tierData = tiers.map((tier) => ({
           {rows.map((r) => (
             <tr
               data-brand={r.brandSlug}
+              data-rank={rankBySlug[r.brandSlug] ?? 99}
               data-monthly={r.monthlyEquivalent ?? r.pkg.priceCny}
               data-pergb={r.pricePerGb ?? 999}
               data-traffic={r.pkg.trafficGb ?? 0}
@@ -158,9 +161,9 @@ const tierData = tiers.map((tier) => ({
             const rows = Array.from(tbody.querySelectorAll('tr'));
             rows.sort((a, b) => {
               if (mode === 'recommended') {
-                const aG = a.dataset.brand === 'guangnianti' ? 0 : 1;
-                const bG = b.dataset.brand === 'guangnianti' ? 0 : 1;
-                if (aG !== bG) return aG - bG;
+                const aR = Number(a.dataset.rank || 99);
+                const bR = Number(b.dataset.rank || 99);
+                if (aR !== bR) return aR - bR;
                 return Number(a.dataset.monthly) - Number(b.dataset.monthly);
               }
               if (mode === 'monthly-asc') {

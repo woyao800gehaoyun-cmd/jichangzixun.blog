@@ -5,12 +5,7 @@ import { ALL_AIRPORTS, getFreeTrialBrands, getEntryPackage } from '../../data/ai
 
 const freeBrands = getFreeTrialBrands();
 const lowCostMonthly = ALL_AIRPORTS.map((b) => ({ brand: b, entry: getEntryPackage(b) })).sort(
-  (a, b) => {
-    const aGnt = a.brand.slug === 'guangnianti' ? 0 : 1;
-    const bGnt = b.brand.slug === 'guangnianti' ? 0 : 1;
-    if (aGnt !== bGnt) return aGnt - bGnt;
-    return a.entry.priceCny - b.entry.priceCny;
-  }
+  (a, b) => a.brand.display_order - b.brand.display_order
 );
 
 const title = `免费试用机场与低成本体验专题：严格区分真免费与低价月付｜${SITE.brandName}`;

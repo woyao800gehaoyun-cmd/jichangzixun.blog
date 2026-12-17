@@ -2,7 +2,7 @@
   "slug": "kuaili",
   "name": "快狸",
   "logo": "/logos/kuaili.svg",
-  "description": "门槛友好的阶梯式纯月付品牌。¥15/月（50G）低成本起步，5 个月付档位从 50G 延伸至 1T，其中灵狸档 ¥35/月给到 250G（折算 ¥0.140/GB），在中度月付区间的性价比表现非常亮眼。",
+  "description": "本期综合排名第 3：纯月付阵营里最顺手的“性价比排头兵”。¥15/月（50G）起步门槛低，拿来测试本地宽带毫无心理负担；5 档月付从 50G 平滑覆盖到 1T，尤其是灵狸档 ¥35/月给到 250G，日常刷视频、查资料完全够用，整体档位衔接比速界和边缘节点更贴合多数普通用户的真实月消耗。",
   "official_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
   "register_url": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
   "promo_code": "kl888",
@@ -105,9 +105,9 @@
   "verification_status": "部分核验",
   "last_verified": "2026-12-17",
   "updated_at": "2026-12-17",
-  "display_order": 4,
-  "objective_rank": 4,
-  "objective_rationale": "凭借 ¥15 低门槛起步与 ¥35/250G 中档高性价比领先于速界与可信云，但高档单价和计费形态不及前两名。",
+  "display_order": 3,
+  "objective_rank": 3,
+  "objective_rationale": "排第 3 的原因：在没有年付/不限时包的四家纯月付品牌里，快狸同时兼顾了 ¥15 极低试错门槛和 ¥35/250G 中档甜点，档位设置最贴近普通人的日常用量；仅因形态不如光年梯、极连云齐全，综合稳居第 3。",
   "promotion_status": "active",
   "cta_enabled": true
 }

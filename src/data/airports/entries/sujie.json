@@ -2,7 +2,7 @@
   "slug": "sujie",
   "name": "速界",
   "logo": "/logos/sujie.svg",
-  "description": "采用冗余容量阶梯设计的纯月付品牌。¥15/月（50G）起步，中高端档位普遍提供 10%–30% 额外余量（130G、260G、550G），适合经常在整百流量边缘小幅超支的月付用户。",
+  "description": "本期综合排名第 4：同样是 ¥15/月（50G）低门槛起步，最大特色是中高端档位都多送了 10%–30% 的冗余流量（130G、260G、550G），专门治“每个月刚好差十几 G 不够用”的焦虑。整体档位比边缘节点更全，起步门槛也更亲民，所以排在边缘节点前面。",
   "official_url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
   "register_url": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
   "promo_code": "sujie888",
@@ -104,9 +104,9 @@
   "verification_status": "部分核验",
   "last_verified": "2026-12-17",
   "updated_at": "2026-12-17",
-  "display_order": 5,
-  "objective_rank": 5,
-  "objective_rationale": "冗余流量设计有特色且起步价低，但中高档每 GB 成本偏高且缺少长周期与不限时选项，综合排第 5。",
+  "display_order": 4,
+  "objective_rank": 4,
+  "objective_rationale": "排第 4 的原因：¥15 起步价友好，130G/260G/550G 冗余流量设计很贴心，五档覆盖完整；只是 260G（¥50）和 1T（¥200）单价略输快狸和极连云，因此排在快狸之后、边缘节点之前，位列第 4。",
   "promotion_status": "active",
   "cta_enabled": true
 }
