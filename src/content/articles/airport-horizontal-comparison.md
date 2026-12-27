@@ -35,7 +35,7 @@ relatedSlugs: ["airport-brand-deep-reviews", "airport-package-price-comparison",
 
 ## 第一场硬仗：第 1 名光年梯 vs 第 2 名极连云（榜首双雄正面刚）
 
-在整个榜单里，[光年梯](/brands/guangnianti/)（[官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）和[极连云](/brands/jilianyun/)（[官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，优惠码 `JLY888`）是唯二打通了“月付 + 限时年付 + 不限时”全形态的品牌，也是综合体验最稳的第一梯队。把这两位拉上同一张桌子，高下和分工立刻明朗：
+在整个榜单里，[光年梯](/brands/guangnianti/)（[官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）和[极连云](/brands/jilianyun/)（[官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，优惠码 `JLY888`）是唯二打通了“月付 + 限时年付 + 不限时”全形态的品牌，也是综合体验最稳的第一梯队。把这两位拉上同一张桌子，高下和分工立刻明朗：
 
 | 对比项目 | 第 1 名：光年梯（优惠码 `GNT80`） | 第 2 名：极连云（优惠码 `JLY888`） | 谁更胜一筹 |
 | :--- | :--- | :--- | :--- |

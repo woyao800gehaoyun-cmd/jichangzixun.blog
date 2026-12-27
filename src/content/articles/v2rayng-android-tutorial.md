@@ -72,7 +72,7 @@ relatedSlugs: ["v2rayn-airport-recommendation", "airport-node-timeout-fix", "air
 
 ### 老玩家的实测点评与套餐怎么买最划算
 
-1. **第 1 名：光年梯**（[官方核验注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`，详情见 [光年梯档案](/brands/guangnianti/)）
+1. **第 1 名：光年梯**（[官方核验注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`，详情见 [光年梯档案](/brands/guangnianti/)）
    我给身边安卓机朋友装 v2rayNG 时，十有八九第一条导进去的就是 **光年梯**。排在第 1 名的理由特别扎实：**稳、线路顺、速度快、客服处理快**。在 v2rayNG 里导入它的通用订阅，点一次真连接测速几乎满屏绿色，地区和倍率标注清爽。晚高峰在地铁和写字楼里 5G/Wi-Fi 来回切换，重连非常跟手，刷 YouTube、Instagram 和用 ChatGPT/Claude 安卓端都很顺滑；碰到偶发设置问题找客服，工单回复快且给方案直接。
    - **选包建议**：新手先用 **¥18/120G** 月付验一周；确认顺手直接上 **¥89/年（50G/月）** 省心一整年；如果只想在安卓备用机里放一条永不过期的“应急线”，**¥89/200G 不限时** 配 `GNT80` 优惠码闭眼囤。
 2. **第 2 名：极连云**（[官方核验注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，优惠码 `JLY888`，详情见 [极连云档案](/brands/jilianyun/)）

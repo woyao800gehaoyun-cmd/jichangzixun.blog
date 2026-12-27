@@ -39,7 +39,7 @@ relatedSlugs: ["airport-brand-deep-reviews", "airport-horizontal-comparison", "a
 
 | 综合排名 | 品牌名称 | 官方注册入口 | 站内档案 | 公开优惠码 | 月付起步（打折前） | 核心主推 / 特色档位（打折前） | 计费形态 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **第 1 名** | **光年梯** | [官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) | [光年梯档案](/brands/guangnianti/) | `GNT80` | ¥18 / 120G | 限时年付 ¥89/年（50G/月）；不限时 ¥89/200G | 月付 / 年付 / 不限时 |
+| **第 1 名** | **光年梯** | [官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [光年梯档案](/brands/guangnianti/) | `GNT80` | ¥18 / 120G | 限时年付 ¥89/年（50G/月）；不限时 ¥89/200G | 月付 / 年付 / 不限时 |
 | **第 2 名** | **极连云** | [官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) | [极连云档案](/brands/jilianyun/) | `JLY888` | ¥18 / 100G | 限时年付 ¥96/年（60G/月）；旗舰 ¥60/500G；尊享 ¥122/1T | 月付 / 年付 / 不限时 |
 | **第 3 名** | **快狸** | [官方注册入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) | [快狸档案](/brands/kuaili/) | `kl888` | ¥15 / 50G | 灵狸 ¥35/250G（中档性价比王）；天狸 ¥180/1T | 纯月付（5 档） |
 | **第 4 名** | **速界** | [官方注册入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) | [速界档案](/brands/sujie/) | `sujie888` | ¥15 / 50G | 极速版 ¥25/130G；超速版 ¥50/260G；光速版 ¥99/550G | 纯月付（5 档） |
@@ -55,7 +55,7 @@ relatedSlugs: ["airport-brand-deep-reviews", "airport-horizontal-comparison", "a
 下面像查字典一样，按第 1 名到第 6 名把每一家的真实排位逻辑、日常体感、打折前完整价目、待核验边界和避坑要点全部列清楚。
 
 ### 第 1 名：光年梯（GuangNianTi）—— 综合体验与新手省心榜首
-- **官方注册入口**：[点击直达光年梯官方注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)
+- **官方注册入口**：[点击直达光年梯官方注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 - **站内档案页**：[光年梯档案](/brands/guangnianti/)
 - **公开优惠码**：`GNT80`（具体折扣与适用范围以官网结算页为准）
 - **免费试用**：暂无公开免费试用

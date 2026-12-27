@@ -88,7 +88,7 @@ Clash 以及现在的继任内核 **Mihomo（原 Clash Meta）** 之所以能在
 为了避免踩进野鸡机场的坑，本文只结合本站 [品牌库](/brands/) 与 [排行榜](/rankings/) 里持续核验的 6 家自有品牌，按 Clash/Mihomo 订阅工程化程度、晚高峰稳速表现、性价比以及客服处理效率，从第 1 到第 6 逐一拆开讲。你可以直接对照自己的预算和使用强度挑。
 
 ### 第 1 名：[光年梯](/brands/guangnianti/) — 综合首选，稳、线路流畅、速度快、客服处理快
-- **官网直达**：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)
+- **官网直达**：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 - **专属优惠码**：`GNT80`
 - **核心套餐参考**：基础月付 ¥18 / 120G；**主推套餐 ¥89/年（每月 50G）**、**¥89 / 200G 不限时流量包**
 

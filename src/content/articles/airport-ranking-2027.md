@@ -36,7 +36,7 @@ relatedSlugs: ["airport-recommendation-2026-2027", "airport-horizontal-compariso
 
 | 综合排名 | 品牌名称 | 官方注册入口 | 站内档案 | 公开优惠码 | 月付起步（打折前） | 核心主力 / 特色套餐（打折前） | 计费形态 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **第 1 名** | **光年梯** | [官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) | [光年梯档案](/brands/guangnianti/) | `GNT80` | ¥18 / 120G | 限时年付 ¥89/年（50G/月）；不限时 ¥89/200G | 月付 + 年付 + 不限时 |
+| **第 1 名** | **光年梯** | [官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [光年梯档案](/brands/guangnianti/) | `GNT80` | ¥18 / 120G | 限时年付 ¥89/年（50G/月）；不限时 ¥89/200G | 月付 + 年付 + 不限时 |
 | **第 2 名** | **极连云** | [官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) | [极连云档案](/brands/jilianyun/) | `JLY888` | ¥18 / 100G | 限时年付 ¥96/年（60G/月）；旗舰 ¥60/500G；尊享 ¥122/1T | 月付 + 年付 + 不限时 |
 | **第 3 名** | **快狸** | [官方注册入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) | [快狸档案](/brands/kuaili/) | `kl888` | ¥15 / 50G | 灵狸 ¥35/250G（中档甜点）；天狸 ¥180/1T | 纯月付（5 档） |
 | **第 4 名** | **速界** | [官方注册入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) | [速界档案](/brands/sujie/) | `sujie888` | ¥15 / 50G | 极速版 ¥25/130G；超速版 ¥50/260G；光速版 ¥99/550G | 纯月付（5 档） |
@@ -55,7 +55,7 @@ relatedSlugs: ["airport-recommendation-2026-2027", "airport-horizontal-compariso
 
 ### 第 1 名：光年梯——每天打开最省心，全形态套餐还能兜底
 
-把[光年梯](/brands/guangnianti/)（[官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）放在第 1 名，绝不只因为 ¥18 给 120G 划算，而是它在普通人每天碰到的四个痛点上最稳当、最省心。
+把[光年梯](/brands/guangnianti/)（[官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）放在第 1 名，绝不只因为 ¥18 给 120G 划算，而是它在普通人每天碰到的四个痛点上最稳当、最省心。
 
 先说**日常与晚高峰稳定性**。白天挂着开海外会议、让 AI 改代码，最怕聊到一半断线重连；晚上八点到十一点半刷剧看球，劣质机场基本瘫痪。光年梯的体感是“存在感很低”——连上挂一整天，开会、用 AI、追剧基本不用老盯着客户端看是不是又断流了。
 
@@ -188,7 +188,7 @@ relatedSlugs: ["airport-recommendation-2026-2027", "airport-horizontal-compariso
 
 不想再看复杂表格的朋友，直接按自己平时的用法往下找对应的那一行就行：
 
-- **第一次买梯子、怕麻烦、想每天稳稳用 AI 和查资料的新手**：直接从第 1 名 **[光年梯](/brands/guangnianti/)** 基础 ¥18/120G 起步（优惠码 `GNT80`），[点这里进官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)。测一周觉得顺手，轻度用户下个月换 ¥89/年（50G/月），中度用户接着用月付，几乎零踩坑。
+- **第一次买梯子、怕麻烦、想每天稳稳用 AI 和查资料的新手**：直接从第 1 名 **[光年梯](/brands/guangnianti/)** 基础 ¥18/120G 起步（优惠码 `GNT80`），[点这里进官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)。测一周觉得顺手，轻度用户下个月换 ¥89/年（50G/月），中度用户接着用月付，几乎零踩坑。
 - **平时用量在 50G–60G 之间、想买个年付彻底省心的轻度用户**：先买第 2 名 **[极连云](/brands/jilianyun/)** 基础 ¥18/100G 测通，确认自家宽带流畅后直接转首推的 **¥96/年（60G/月）**（优惠码 `JLY888`），[官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)。
 - **天天 4K 追剧、写代码拉大仓库、月耗 400G–1T 的重度玩家**：首选第 2 名 **极连云**，首月 ¥18 实测晚高峰吞吐后，次月直接上旗舰 ¥60/500G 或尊享 ¥122/1T；同时配一份光年梯 ¥89/200G 不限时当第二备胎，稳得像双保险。
 - **不想绑年付、每月刚好用 150G–250G 的纯月付党**：重点试第 3 名 **[快狸](/brands/kuaili/)**，先 ¥15 测通，次月直奔灵狸 ¥35/250G（优惠码 `kl888`，[官方注册入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)），单价极香；如果更在意月底多出点安全垫，也可以对比第 4 名 **[速界](/brands/sujie/)**（优惠码 `sujie888`，[官方注册入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)）。

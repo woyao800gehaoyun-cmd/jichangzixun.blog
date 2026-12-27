@@ -40,7 +40,7 @@ relatedSlugs: ["10-to-20-yuan-airports", "value-airport-guide", "under-10-yuan-a
 
 | 综合排名 | 品牌名称 | 官方入口与档案 | 公开优惠码 | 20–40元区间套餐（打折前） | 折合单价 | 真实定位与一句话建议 |
 | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
-| **第 1 名** | **光年梯** | [官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | `GNT80` | **晋级版 ¥34/220G** | ¥0.155/GB | **主力稳健首选**：晚高峰稳、流畅跟手、客服快，220G 刚刚好 |
+| **第 1 名** | **光年梯** | [官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | `GNT80` | **晋级版 ¥34/220G** | ¥0.155/GB | **主力稳健首选**：晚高峰稳、流畅跟手、客服快，220G 刚刚好 |
 | **第 2 名** | **极连云** | [官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [档案](/brands/jilianyun/) | `JLY888` | **进阶 ¥32/200G** | ¥0.160/GB | **200G 门槛最低总价**：第一梯队硬实力，180G 内比光年梯省 ¥2 |
 | **第 3 名** | **快狸** | [官方注册入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [档案](/brands/kuaili/) | `kl888` | 小狸 ¥22/100G<br>**灵狸 ¥35/250G** | ¥0.220/GB<br>**¥0.140/GB** | 跳过小狸 ¥22；**灵狸 ¥35/250G 是本区间单价冠军**，中度影音宝藏 |
 | **第 4 名** | **速界** | [官方注册入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [档案](/brands/sujie/) | `sujie888` | **极速版 ¥25/130G** | ¥0.192/GB | 25元中位档，适合本地宽带实测对胃口后的平滑升级 |
@@ -55,7 +55,7 @@ relatedSlugs: ["10-to-20-yuan-airports", "value-airport-guide", "under-10-yuan-a
 
 ### 第 1 名：光年梯 · 晋级版 ¥34/220G —— 把“省心主力”四个字焊死在身上
 
-* **官方入口**：[光年梯官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) ｜ 品牌档案：[光年梯](/brands/guangnianti/) ｜ 优惠码：`GNT80`
+* **官方入口**：[光年梯官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) ｜ 品牌档案：[光年梯](/brands/guangnianti/) ｜ 优惠码：`GNT80`
 
 如果你原本在用光年梯 ¥18/120G，结果每个月到二十二三号发现流量快见底了，往上平滑升级就是这档 **晋级版 ¥34/220G**。
 

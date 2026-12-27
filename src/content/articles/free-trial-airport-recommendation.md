@@ -53,7 +53,7 @@ relatedSlugs: ["cheap-airport-recommendation", "airport-buying-guide", "stable-a
 
 | 综合排名 | 品牌名称 | 官方入口与档案 | 最低试错档 | 打折前价格 | 试错流量 | 折合单价 | 公开优惠码 | 测完满意后的进阶空间 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **光年梯** | [官网](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | 基础 | **¥18** | **120G** | **¥0.150/GB** | `GNT80` | **最全能**：可转 ¥89/年 限时年付、¥89/200G 不限时或升至 ¥130 至尊版 |
+| **#1** | **光年梯** | [官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | 基础 | **¥18** | **120G** | **¥0.150/GB** | `GNT80` | **最全能**：可转 ¥89/年 限时年付、¥89/200G 不限时或升至 ¥130 至尊版 |
 | **#2** | **极连云** | [官网](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [档案](/brands/jilianyun/) | 基础 | **¥18** | 100G | ¥0.180/GB | `JLY888` | **大流量与年付兼备**：可转 ¥96/年、升 ¥60/500G 或 ¥122/1T 尊享 |
 | **#3** | **快狸** | [官网](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [档案](/brands/kuaili/) | 基础 | **¥15** | 50G | ¥0.300/GB | `kl888` | 纯月付五档，中段 **灵狸 ¥35/250G** 甜点档极香 |
 | **#4** | **速界** | [官网](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [档案](/brands/sujie/) | 基础 | **¥15** | 50G | ¥0.300/GB | `sujie888` | 纯月付五档覆盖 50G–1T，冗余流量档（130G/260G/550G）实用 |

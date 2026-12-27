@@ -79,7 +79,7 @@ relatedSlugs: ["clash-airport-recommendation", "clash-meta-mihomo-tutorial", "ai
 ### 1. 没买过机场？这 6 家本站核验品牌按需直接挑
 为了防止新手在外面随便搜到用三天就跑路的野鸡小站，下面直接按本站核验的 1→6 真实排位，给你理清这 6 家对 Clash Verge Rev / Mihomo 适配极好的自有品牌怎么选：
 
-1. **[光年梯](/brands/guangnianti/)**（排第 1，优惠码 `GNT80`，官网直达：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)）
+1. **[光年梯](/brands/guangnianti/)**（排第 1，优惠码 `GNT80`，官网直达：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）
    - **适合谁**：想一步到位、最怕折腾的绝大多数桌面用户。光年梯稳、线路流畅、速度快、客服处理快，下发的 Clash YAML 非常规范，导入 Clash Verge Rev 直接出流量进度条和清爽分组。
    - **怎么买划算**：试水选 **基础 ¥18/120G**；日常办公/查资料/用 AI 首推 **¥89/年（每月 50G）**；轻度用户或想囤个永久备胎，直接冲 **¥89/200G 不限时流量包**。
 2. **[极连云](/brands/jilianyun/)**（排第 2，优惠码 `JLY888`，官网直达：[https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)）

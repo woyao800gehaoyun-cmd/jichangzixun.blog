@@ -46,7 +46,7 @@ relatedSlugs: ["shadowrocket-airport-recommendation", "stash-ios-mac-tutorial", 
 
 下面这 6 家全部来自本站 [品牌核验目录](/brands/) 长期跟测的自有核验品牌，我都亲自在 iPhone 小火箭上验证过订阅识别、流量头回显以及晚高峰 5G 实测表现。按综合稳定度、线路顺滑度、速度与客服处理效率，从第 1 到第 6 给你列清楚，直接按预算和流量需求挑就行：
 
-1. **第 1 名：[光年梯](/brands/guangnianti/)**（[官网注册直达](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）
+1. **第 1 名：[光年梯](/brands/guangnianti/)**（[官网注册直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）
    - **参考套餐**：基础 ¥18/120G；**主推 ¥89/年（50G/月）** 与 **¥89/200G 不限时**。
    - **老玩家实测评价**：我给身边新手装小火箭时的默认头号推荐。排第 1 就靠四个硬素质：**稳、线路顺、速度快、客服处理快**。小火箭导入后节点命名规整、剩余流量和到期日回显准确，晚高峰 5G 切网恢复极快，客服工单响应利落。日常轻中度直接冲 ¥89/年（50G/月）最省心；如果只是偶尔出门用或想留一条永不过期的备用线，¥89/200G 不限时放手机里极其安心。
 2. **第 2 名：[极连云](/brands/jilianyun/)**（[官网注册直达](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，优惠码 `JLY888`）

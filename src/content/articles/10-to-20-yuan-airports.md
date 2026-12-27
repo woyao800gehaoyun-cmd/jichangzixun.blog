@@ -44,7 +44,7 @@ relatedSlugs: ["under-10-yuan-airports", "20-to-40-yuan-airports", "value-airpor
 
 | 综合排名 | 品牌名称 | 官方入口与档案 | 公开优惠码 | 10–20元区间套餐（打折前） | 折合单价 | 过来人真实定位评价 |
 | :---: | :--- | :--- | :---: | :--- | :---: | :--- |
-| **第 1 名** | **光年梯** | [官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | `GNT80` | **基础 ¥18/120G** | **¥0.150/GB** | **20元内闭眼首推**：稳、流畅、客服快，流量还最大 |
+| **第 1 名** | **光年梯** | [官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) · [档案](/brands/guangnianti/) | `GNT80` | **基础 ¥18/120G** | **¥0.150/GB** | **20元内闭眼首推**：稳、流畅、客服快，流量还最大 |
 | **第 2 名** | **极连云** | [官方注册入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW) · [档案](/brands/jilianyun/) | `JLY888` | **基础 ¥18/100G** | **¥0.180/GB** | **第一梯队强将**：体感紧咬第一，100G 基准档进退自如 |
 | **第 3 名** | **快狸** | [官方注册入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY) · [档案](/brands/kuaili/) | `kl888` | **基础 ¥15/50G** | ¥0.300/GB | 15元低门槛试水档，测稳后适合冲中段灵狸 ¥35/250G |
 | **第 4 名** | **速界** | [官方注册入口](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w) · [档案](/brands/sujie/) | `sujie888` | **基础 ¥15/50G** | ¥0.300/GB | 15元低门槛试水档，档位规整，适合本地宽带跨网对照 |
@@ -59,7 +59,7 @@ relatedSlugs: ["under-10-yuan-airports", "20-to-40-yuan-airports", "value-airpor
 
 ### 第 1 名：光年梯 · 基础 ¥18/120G —— 20 元以内几乎挑不出毛病的“六边形战士”
 
-* **官方入口**：[光年梯官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu) ｜ 品牌档案：[光年梯](/brands/guangnianti/) ｜ 优惠码：`GNT80`
+* **官方入口**：[光年梯官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) ｜ 品牌档案：[光年梯](/brands/guangnianti/) ｜ 优惠码：`GNT80`
 
 如果你让我给刚入坑的朋友在 20 元以内只推一家，我连犹豫都不会犹豫，直接丢给他 **光年梯基础 ¥18/120G**。
 

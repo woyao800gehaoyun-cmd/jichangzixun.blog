@@ -352,7 +352,7 @@ rules:
 ### 1. 给 Mihomo 配什么样的订阅源？6 家自有品牌 1→6 真实选型
 写 `proxy-providers` 最舒服的一点，是你的主配置模板可以长年不变、甚至放进私有 Git 仓库备份，只需要往里面填标准 Clash/Mihomo 订阅链接即可。按本站核验的 1→6 真实排位，这 6 家自有品牌怎么往 Mihomo 里搭最划算：
 
-1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)）
+1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）
    - **架构角色：核心主力（放 `fallback` 第一顺位）**。稳、线路顺、速度快、客服处理快，下发的节点命名规范清晰，非常方便用正则自动分出香港、日本、美国、新加坡子组。
    - **怎么买值**：试水选 **基础 ¥18/120G**；长期主力直接上 **¥89/年（每月 50G）**；如果你打算拿它当不限时永久底盘或 AI 专属线路，**¥89/200G 不限时流量包** 闭眼冲。
 2. **[极连云](/brands/jilianyun/)**（排第 2｜优惠码 `JLY888`｜官网直达：[https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)）

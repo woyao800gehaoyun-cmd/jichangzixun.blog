@@ -281,7 +281,7 @@ prepend-rules:
 
 选购前可以先逛逛本站的 [AI网络专题](/ai/) 与 [横向对比工具](/compare/)。下面直接按本站 1→6 真实排位，给出 6 家自有品牌的换线建议与避坑买法：
 
-1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)）
+1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）
    - **换线理由**：稳、线路顺、速度快、客服处理快。对于被断流、卡顿和工单失联折磨够了的 AI 重度用户来说，光年梯是目前最省心的一步到位主力选择。
    - **怎么买最稳**：先拿 **基础 ¥18/120G** 跑完本文第三节的五步晚高峰自检；验货满意后，日常办公+AI 主力直接冲 **¥89/年（每月 50G）**；如果你只跑文字对话和编程、或者想买一条长期压箱底的容灾备胎，**¥89/200G 不限时流量包** 闭眼冲都不亏。
 2. **[极连云](/brands/jilianyun/)**（排第 2｜优惠码 `JLY888`｜官网直达：[https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)）

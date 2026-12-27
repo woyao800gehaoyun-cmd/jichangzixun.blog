@@ -97,7 +97,7 @@ relatedSlugs: ["shadowrocket-tutorial", "stash-ios-mac-tutorial", "quantumult-x-
 
 ### 第 1 名：光年梯 —— 综合体验最省心的 iPhone 小火箭头号主力
 
-- **直达注册入口**：[光年梯官方核验通道](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)（详情页见 [光年梯核验档案](/brands/guangnianti/)）
+- **直达注册入口**：[光年梯官方核验通道](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)（详情页见 [光年梯核验档案](/brands/guangnianti/)）
 - **实测可用优惠码**：`GNT80`
 - **主力套餐参考**：基础月付 ¥18/120G；**主推 ¥89/年（每月 50G）** 与 **¥89/200G 不限时**
 

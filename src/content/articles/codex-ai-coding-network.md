@@ -373,7 +373,7 @@ done
 
 选购前你也可以先对比一下本站的 [AI网络专题](/ai/) 与 [横向对比工具](/compare/)。下面直接按本站 1→6 真实排位，把这 6 家自有品牌怎么适配 AI 编程开发讲清楚：
 
-1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)）
+1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）
    - **开发者选它的核心理由**：稳、线路顺、速度快、客服处理快。写代码最怕写到兴头上断流或者节点挂了找不到人处理；光年梯的整体线路顺滑度、低抖动表现和客服响应速度在六家里最让人安心，Clash/Mihomo 订阅导入即用。
    - **套餐推荐**：先跑晚高峰压测就选 **基础 ¥18/120G**；长期日常开发首推 **¥89/年（每月 50G）**，写代码加查文档每月 50G 绰绰有余；如果你只拿它跑终端 Agent、不看重度视频，**¥89/200G 不限时流量包** 简直是为开发者量身定做的传家宝，放电脑里安稳跑一年都不心疼。
 2. **[极连云](/brands/jilianyun/)**（排第 2｜优惠码 `JLY888`｜官网直达：[https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)）

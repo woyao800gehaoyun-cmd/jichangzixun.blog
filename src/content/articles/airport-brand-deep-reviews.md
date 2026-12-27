@@ -38,7 +38,7 @@ relatedSlugs: ["airport-brand-directory-guide", "airport-horizontal-comparison",
 
 ## 第 1 名深度评测：光年梯（全场景最稳最省心｜优惠码 `GNT80`）
 
-> [官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)｜站内档案：[光年梯档案](/brands/guangnianti/)｜免费试用：暂无｜底层线路/倍率/设备数：待核验
+> [官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)｜站内档案：[光年梯档案](/brands/guangnianti/)｜免费试用：暂无｜底层线路/倍率/设备数：待核验
 
 ### 1. 打折前全系资费账本
 | 套餐形态 | 档位名称 | 打折前标价 | 流量配额 | 折合单价 / 月均 |

@@ -34,7 +34,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 问到点子上了。帮朋友挑机场这么多年，我排 1 到 6 名从来不是按“每 GB 谁最便宜”机械排序，而是把**晚高峰和全天候稳不稳、常用线路切起来顺不顺、平时开网页刷高清视频拉大文件快不快、出问题找客服回得利不利索**这四件每天都能直接摸到的事，跟套餐价格、产品形态放在一起综合打分：
 
-- **第 1 名：[光年梯](/brands/guangnianti/)（[官方注册入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）**
+- **第 1 名：[光年梯](/brands/guangnianti/)（[官方注册入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，优惠码 `GNT80`）**
   - 打折前全档位：基础 ¥18/120G、晋级版 ¥34/220G、专业版 ¥68/450G、至尊版 ¥130（具体流量以结算页实时标注为准）；主推限时年付小包 ¥89/年（50G/月）和不限时 ¥89/200G。
   - **为什么排第 1**：光年梯属于那种“你买完配置好，平时几乎忘了它存在”的省心型主力。晚高峰八点到十一点半这段最容易炸锅的时间，它家常规挂机、开会、查资料掉线率极低，全天候的平稳度很扎实；香港、日本、新加坡、美国这些常用地区线路调得比较均衡，手机切 Wi-Fi 或者跨地区换节点都很跟手，不会切一次卡十秒；日常开图文网页基本秒弹，刷高码率视频拉进度条也不太会反复缓冲，偶尔拉个几百兆的安装包或代码仓库速度能稳住不掉底；更关键的是客服处理利索，碰上客户端导入报错、订阅拉不下来这种新手最慌的问题，工单回复快且能给到具体操作步骤，不拿官话敷衍人。加上它家月付门槛低（¥18 就给 120G）、年付和 ¥89/200G 不限时包全齐活，排第一名实至名归。
 
@@ -78,7 +78,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 | 排名 | 品牌与档位 | 打折前月价 | 月流量 | 折合单价 | 公开优惠码 | 老用户大实话点评 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **[光年梯](/brands/guangnianti/) · 基础**（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥18** | **120G** | **¥0.150/GB** | `GNT80` | **20 元以内闭眼首选**：比 ¥15 档多 ¥3 流量翻倍，稳、顺、客服还快 |
+| **#1** | **[光年梯](/brands/guangnianti/) · 基础**（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥18** | **120G** | **¥0.150/GB** | `GNT80` | **20 元以内闭眼首选**：比 ¥15 档多 ¥3 流量翻倍，稳、顺、客服还快 |
 | **#2** | **[极连云](/brands/jilianyun/) · 基础**（[注册](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)） | **¥18** | 100G | ¥0.180/GB | `JLY888` | 百 G 起步门槛，测完晚高峰稳速后可直接无缝转年付或大流量档 |
 
 **老用户真心话**：每次朋友说想买 ¥15 的套餐，我都顺嘴劝一句：“别省那三块钱了，少喝半瓶饮料，上 ¥18 的光年梯基础。”算笔账就懂了：¥15 买 50G–60G，每 G 两毛五到三毛；加三块钱买光年梯基础直接干到 **120G**，单价腰斩到 **¥0.150/GB**，而且拿到的是综合排名第 1 的晚高峰稳定度和客服响应。极连云 ¥18/100G 同样很能打，如果你后面打算升 500G 或 1T，从极连云 ¥18 起步最顺理成章。
@@ -98,7 +98,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 | 排名 | 品牌与档位 | 打折前月价 | 月流量 | 折合单价 | 公开优惠码 | 老用户大实话点评 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **[光年梯](/brands/guangnianti/) · 晋级版**（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥34 | 220G | ¥0.155/GB | `GNT80` | 稳健均衡，适合日常办公+刷高清视频又要客服省心的主力用户 |
+| **#1** | **[光年梯](/brands/guangnianti/) · 晋级版**（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥34 | 220G | ¥0.155/GB | `GNT80` | 稳健均衡，适合日常办公+刷高清视频又要客服省心的主力用户 |
 | **#2** | **[极连云](/brands/jilianyun/) · 进阶**（[注册](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)） | **¥32** | 200G | ¥0.160/GB | `JLY888` | 跨入 200G 门槛的最低月费，重度拉文件和长连接稳速表现扎实 |
 | **#3** | **[快狸](/brands/kuaili/) · 灵狸**（[注册](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)） | ¥35 | **250G** | **¥0.140/GB** | `kl888` | **中度单价黑马**：多花 ¥1–¥3 换 30G–50G，快狸全系最香的一档 |
 
@@ -109,7 +109,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 | 排名 | 品牌与档位 | 打折前月价 | 月流量 | 折合单价 | 公开优惠码 | 老用户大实话点评 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **#2** | **[极连云](/brands/jilianyun/) · 旗舰**（[注册](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)） | **¥60** | **500G** | **¥0.120/GB** | `JLY888` | **这档的绝对杀手锏**：比 ¥50 档只贵 ¥10，流量直接飙到 500G |
-| #1 | [光年梯](/brands/guangnianti/) · 专业版（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥68 | 450G | ¥0.151/GB | `GNT80` | 纸面比极连云旗舰贵 ¥8 少 50G，但如果你习惯光年梯的线路和客服，溢价也可接受 |
+| #1 | [光年梯](/brands/guangnianti/) · 专业版（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥68 | 450G | ¥0.151/GB | `GNT80` | 纸面比极连云旗舰贵 ¥8 少 50G，但如果你习惯光年梯的线路和客服，溢价也可接受 |
 | #6 | [可信云](/brands/kexinyun/) · 标准版（[注册](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)） | ¥50 | 300G | ¥0.167/GB | `kxy80` | 同为 ¥50 比速界多 40G，正好卡在 300G 整数需求上 |
 | #4 | [速界](/brands/sujie/) · 超速版（[注册](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)） | ¥50 | 260G | ¥0.192/GB | `sujie888` | 对比快狸灵狸（¥35/250G）多花 ¥15 只多 10G，纯比价确实吃亏 |
 
@@ -123,7 +123,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 | #6 | [可信云](/brands/kexinyun/) · 专业版（[注册](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)） | ¥100 | 600G | ¥0.167/GB | `kxy80` | 600G 整数档，比快狸夜狸贵 ¥5 多给 100G |
 | #4 | [速界](/brands/sujie/) · 光速版（[注册](https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w)） | ¥99 | 550G | ¥0.180/GB | `sujie888` | 速界自家单价最低的一档，比 500G 档多出 50G 冗余 |
 | #3 | [快狸](/brands/kuaili/) · 夜狸（[注册](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)） | ¥95 | 500G | ¥0.190/GB | `kl888` | **单价倒挂警告**：比自家灵狸（¥0.140/GB）还贵，买这档不如回头看极连云旗舰 |
-| #1 | [光年梯](/brands/guangnianti/) · 至尊版（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥130 | 待核验 | 待核验 | `GNT80` | 官网结算页具体流量额度下单前请亲自核实，别盲目拍下 |
+| #1 | [光年梯](/brands/guangnianti/) · 至尊版（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | ¥130 | 待核验 | 待核验 | `GNT80` | 官网结算页具体流量额度下单前请亲自核实，别盲目拍下 |
 
 **老司机抓出个大坑**：看到快狸夜狸（¥95/500G）了吗？这就叫典型的**阶梯价格倒挂**。它家灵狸 ¥35 给 250G，按理说翻倍给 500G 应该卖 ¥65–¥70，结果直接标到 ¥95，每 GB 单价从 ¥0.140 反而涨到了 ¥0.190！哪怕你真用 500G，转头买极连云旗舰（¥60/500G）每个月立省 ¥35，一年能省 ¥420。
 
@@ -147,7 +147,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 | 排名 | 品牌与方案 | 打折前总价 | 每月重置 | 全年总流量 | 折合月均 | 满额单价 | 公开优惠码 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **[光年梯](/brands/guangnianti/) · 限时年付小包**（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥89 / 年** | 50G / 月 | 600G | **¥7.42 / 月** | ¥0.148/GB | `GNT80` |
+| **#1** | **[光年梯](/brands/guangnianti/) · 限时年付小包**（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥89 / 年** | 50G / 月 | 600G | **¥7.42 / 月** | ¥0.148/GB | `GNT80` |
 | **#2** | **[极连云](/brands/jilianyun/) · 限时年付**（[注册](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)） | **¥96 / 年** | **60G / 月** | **720G** | **¥8.00 / 月** | **¥0.133/GB** | `JLY888` |
 
 **这俩年付差 ¥7，到底怎么挑？**
@@ -159,7 +159,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 | 排名 | 品牌与方案 | 打折前总价 | 有效期限 | 总流量 | 折合单价 | 公开优惠码 | 适合谁买 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **#1** | **[光年梯](/brands/guangnianti/) · 不限时**（[注册](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥89** | **用完为止** | 200G | **¥0.445/GB** | `GNT80` | **低频轻度用户 / 主力机场应急备胎首选** |
+| **#1** | **[光年梯](/brands/guangnianti/) · 不限时**（[注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)） | **¥89** | **用完为止** | 200G | **¥0.445/GB** | `GNT80` | **低频轻度用户 / 主力机场应急备胎首选** |
 | **#2** | **[极连云](/brands/jilianyun/) · 不限时**（[注册](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)） | ¥399 | **用完为止** | 600G | ¥0.665/GB | `JLY888` | 极少数需要超大容量且跨年慢用的高预算用户 |
 
 **帮大家算笔实在账**：很多新手看到不限时每 GB 要 ¥0.445，第一反应是“好贵啊，比月付贵三倍”。别被单价骗了！如果你一个月就用 10G–15G，买 ¥18 月付一年要花 ¥216，大部分流量全白白清零了；但买一份 **光年梯 ¥89/200G 不限时**，能安安稳稳用上 13 到 20 个月，折合每个月才 **四块多到六块多**，还不用惦记续费！更妙的是，哪怕你主力用的是极连云、快狸或可信云月付，手里备一份光年梯 ¥89/200G 不限时，平时一丁点不用，哪天主力突然抽风维护，三秒钟切过来顶班开会，这 200G 够你当一两年的网络保险。至于极连云 ¥399/600G 不限时，一次性压近四百块钱在账户里，单价还比光年梯贵了近五成，我个人不建议普通消费者碰。
@@ -181,7 +181,7 @@ relatedSlugs: ["cheap-airport-recommendation", "value-airport-guide", "airport-h
 
 如果你不想对着上面九张表反复翻，直接按下面五个场景对号入座就行：
 
-- **每月只用 10G–20G（极轻度 / 给主力配个应急备胎）**：直接选第 1 名 **[光年梯](/brands/guangnianti/) 不限时 ¥89/200G**（[入口](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)，码 `GNT80`），用一两年不心疼。
+- **每月只用 10G–20G（极轻度 / 给主力配个应急备胎）**：直接选第 1 名 **[光年梯](/brands/guangnianti/) 不限时 ¥89/200G**（[入口](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，码 `GNT80`），用一两年不心疼。
 - **每月用 30G–60G（学生党 / 日常查资料刷社媒）**：先花 ¥18 买月付试两周，稳了就转年付——50G 以内选 **[光年梯](/brands/guangnianti/) ¥89/年**（月均 ¥7.42），经常逼近 60G 选 **[极连云](/brands/jilianyun/) ¥96/年**（[入口](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)，码 `JLY888`，月均 ¥8.00）。
 - **每月用 60G–120G（普通上班族 / 不想绑年付）**：闭眼上 **[光年梯](/brands/guangnianti/) 基础 ¥18/120G**，加三块钱比 ¥15 档多一倍流量，晚高峰体验和客服响应都排全站第一。实在卡死 ¥15 预算，选 **[可信云](/brands/kexinyun/) 小包 ¥15/60G**（[入口](https://everett7623.kosingaff.com//#/?code=4PQnpXx6)，码 `kxy80`）。
 - **每月用 200G–250G（高频办公 + 刷高清视频）**：最看重全天候稳度和客服选 **[光年梯](/brands/guangnianti/) 晋级版 ¥34/220G**；看重高负载稳速和低门槛 200G 选 **[极连云](/brands/jilianyun/) 进阶 ¥32/200G**；死磕 250G 性价比甜点选第 3 名 **[快狸](/brands/kuaili/) 灵狸 ¥35/250G**（[入口](https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY)，码 `kl888`）。

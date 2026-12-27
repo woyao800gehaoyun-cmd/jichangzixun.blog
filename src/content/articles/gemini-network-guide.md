@@ -291,7 +291,7 @@ Gemini 的需求其实非常清晰，就三条：**第一，美/日/新/台这�
 
 下面严格按本站实测口碑与 1→6 排位，把这 6 家自有品牌怎么适配 Gemini、买哪档套餐最值，一次性摊开讲透（想做更多维度的对比，也可以顺手翻看本站的 [AI网络专题](/ai/) 与 [横向对比工具](/compare/)）：
 
-1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu](https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu)）
+1. **[光年梯](/brands/guangnianti/)**（排第 1｜优惠码 `GNT80`｜官网直达：[https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）
    - **为什么排第 1**：稳、线路顺、速度快、客服处理快。对于高频用 Gemini 网页端、AI Studio 和 Gemini CLI 的用户来说，最怕的就是晚高峰写论文写代码时突然卡死或全线抽风；光年梯的整体链路顺滑度和日常稳定性是六家里最省心的，客服响应也利索，出问题不用干瞪眼。
    - **套餐怎么挑**：想先自己跑一遍第三节自检流程试水，买 **基础 ¥18/120G** 成本极低；确认顺手后，日常办公/学习/AI 主力直接冲 **¥89/年（每月 50G）**，折下来一个月七块多；如果你平时只用 AI 对话、很少拿代理看 4K 视频，**¥89/200G 不限时流量包** 简直是神仙档位，买一次能安安稳稳用很久，完全不用操心月底流量清零。
 2. **[极连云](/brands/jilianyun/)**（排第 2｜优惠码 `JLY888`｜官网直达：[https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW](https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW)）
